@@ -1,0 +1,18 @@
+{
+  "name": "Tasks · Personal Planner",
+  "short_name": "Tasks",
+  "description": "A calmer place to plan, prioritize, and make progress.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#091810",
+  "theme_color": "#091810",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
