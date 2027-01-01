@@ -110,7 +110,7 @@ $('authSignup').onclick=async()=>{
  const email=$('authEmail').value.trim(),password=$('authPassword').value;
  if(!email||password.length<6){$('authMessage').textContent='Enter a valid email and a password with at least 6 characters.';return}
  $('authMessage').textContent='Creating account…';
- const {data,error}=await cloudClient.auth.signUp({email,password});
+ const {data,error}=await cloudClient.auth.signUp({email,password,options:{emailRedirectTo:'https://kmitlatulue.github.io/'}});
  $('authMessage').textContent=error?error.message:(data.session?'Account created. Signing you in…':'Account created. Check your email to confirm, then sign in.');
 };
 $('authSignout').onclick=async()=>{
