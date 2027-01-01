@@ -92,7 +92,7 @@ async function syncCloudForUser(user){
 }
 if(cloudClient){
  cloudClient.auth.onAuthStateChange((event,session)=>{
-  if(session?.user){if(cloudSyncUser!==session.user.id)syncCloudForUser(session.user)}
+  if(session?.user){if(cloudSyncUser!==session.user.id)setTimeout(()=>syncCloudForUser(session.user),0)}
   else{cloudUser=null;cloudReady=false;cloudSyncUser=null;updateCloudUI()}
  });
 }
