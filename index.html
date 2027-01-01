@@ -11,7 +11,7 @@
 </style>
 </head>
 <body>
-<header><div><div class="eyebrow">Your personal workspace</div><h1>Tasks<span class="period">.</span></h1><div class="sub" id="subtitle"></div><div class="muted" id="saveStatus" aria-live="polite"></div></div><div class="toolbar"><div class="datebox"><button id="prev" aria-label="Previous day">‹</button><input type="date" id="date" aria-label="Selected date"><button id="next" aria-label="Next day">›</button></div><button id="today">Today</button><button class="primary" id="addBlock">＋ Block</button><button id="addEvent">＋ Event</button></div></header>
+<header><div><div class="eyebrow">Your personal workspace</div><h1>Tasks<span class="period">.</span></h1><div class="sub" id="subtitle"></div><div class="muted" id="saveStatus" aria-live="polite"></div><div class="actions" style="margin-top:7px"><span class="tiny" id="cloudStatus">Cloud sync not connected</span><button id="cloudAccount">Sign in to sync</button></div></div><div class="toolbar"><div class="datebox"><button id="prev" aria-label="Previous day">‹</button><input type="date" id="date" aria-label="Selected date"><button id="next" aria-label="Next day">›</button></div><button id="today">Today</button><button class="primary" id="addBlock">＋ Block</button><button id="addEvent">＋ Event</button></div></header>
 <main>
 <section class="hero"><div class="stats"><div class="stat"><div class="num" id="nblocks">0</div><div class="lbl">Blocks planned</div></div><div class="stat"><div class="num" id="pct">0%</div><div class="lbl">Tasks completed</div></div><div class="stat"><div class="num" id="hours">0h</div><div class="lbl">Scheduled time</div></div><div class="stat"><div class="num" id="left">0</div><div class="lbl">Tasks remaining</div></div></div><div class="progress"><div id="bar"></div></div><div class="tiny" id="heroCaption"></div></section>
 <nav class="tabs" aria-label="Planner views"><button data-view="today" class="active">☀ Today</button><button data-view="week">▦ Week</button><button data-view="month">▦ Month</button><button data-view="tasks">☷ All tasks</button><button data-view="learning">◌ Learning</button><button id="focusToggle">◎ Focus mode</button></nav>
@@ -28,6 +28,8 @@
 <dialog id="blockDlg"><div class="modalhead"><h2 id="blockTitle">Add block</h2><button type="button" data-close="blockDlg" aria-label="Close">✕</button></div><form id="blockForm"><input type="hidden" id="blockId"><div class="field"><label for="blockName">Block name</label><input id="blockName" required placeholder="Study biology"></div><div class="field"><label for="blockEmoji">Block emoji</label><div class="emoji-row"><input id="blockEmoji" maxlength="8" value="📌" aria-label="Block emoji"><div class="emoji-presets"><button type="button" data-emoji="📚">📚</button><button type="button" data-emoji="🧪">🧪</button><button type="button" data-emoji="💻">💻</button><button type="button" data-emoji="✍️">✍️</button><button type="button" data-emoji="🏃">🏃</button><button type="button" data-emoji="🎨">🎨</button><button type="button" data-emoji="☕">☕</button><button type="button" data-emoji="🌿">🌿</button><button type="button" data-emoji="🎯">🎯</button></div></div></div><div class="row"><div class="field"><label for="blockStart">Start</label><input id="blockStart" type="time" required></div><div class="field"><label for="blockEnd">End</label><input id="blockEnd" type="time" required></div></div><div class="row"><div class="field"><label for="blockTag">Category / tag</label><input id="blockTag" value="Study"></div><div class="field"><label for="blockColor">Color</label><input id="blockColor" type="color" value="#70e3a5" style="height:38px;padding:3px"></div></div><div class="field" id="blockAttachField"><label for="attachTask">Attach existing tasks</label><select id="attachTask" multiple size="5"></select><div class="tiny">Use Ctrl-click (Windows) or Cmd-click (Mac) to select multiple.</div></div><div class="field" id="blockNewTasksField"><label for="blockNewTasks">New tasks, one per line</label><textarea id="blockNewTasks" placeholder="Read chapter 4&#10;Complete practice questions"></textarea></div><div class="actions"><button class="primary" type="submit">Save block</button><button type="button" data-close="blockDlg">Cancel</button></div></form></dialog>
 <dialog id="eventDlg"><div class="modalhead"><h2 id="eventTitle">Add event</h2><button type="button" data-close="eventDlg">✕</button></div><form id="eventForm"><input type="hidden" id="eventId"><div class="field"><label for="eventName">Event</label><input id="eventName" required placeholder="Science fair deadline"></div><div class="field"><label for="eventDate">Date</label><input id="eventDate" type="date" required></div><div class="row"><div class="field"><label for="eventType">Event type</label><select id="eventType"><option value="event">General event</option><option value="exam">Exam / test</option><option value="quiz">Quiz</option></select></div><div class="field"><label for="eventCategory">Category</label><input id="eventCategory" value="Personal"></div></div><div class="row" id="eventTimes"><div class="field"><label for="eventStart">Start time (optional)</label><input id="eventStart" type="time"></div><div class="field"><label for="eventEnd">End time (optional)</label><input id="eventEnd" type="time"></div></div><div id="examFields" class="hidden"><div class="field"><label for="eventSubject">Subject</label><input id="eventSubject" placeholder="e.g. AP Biology / USABO"></div><div class="field"><label for="eventTopics">Topics covered (one per line)</label><textarea id="eventTopics" placeholder="Cellular respiration&#10;Genetics&#10;Evolution"></textarea><div class="tiny">These topics will be added to Topic mastery. You can update each topic's mastery after the exam or quiz.</div></div></div><div class="field"><label for="eventDetails">Details</label><textarea id="eventDetails"></textarea></div><div class="actions"><button class="primary" type="submit">Save event</button><button type="button" data-close="eventDlg">Cancel</button></div></form></dialog>
 <dialog id="taskDlg"><div class="modalhead"><h2 id="taskTitle">Add task</h2><button type="button" data-close="taskDlg">✕</button></div><form id="taskForm"><input type="hidden" id="taskId"><div class="field"><label for="taskName">Task</label><input id="taskName" required placeholder="Review cellular respiration"></div><div class="row"><div class="field"><label for="taskSubject">Subject</label><input id="taskSubject" placeholder="AP Biology"></div><div class="field"><label for="taskCategory">Category</label><input id="taskCategory" placeholder="Study / Research / Personal"></div></div><div class="row"><div class="field"><label for="taskDue">Due date</label><input id="taskDue" type="date"></div><div class="field"><label for="taskPriority">Priority</label><select id="taskPriority"><option>Low</option><option selected>Medium</option><option>High</option></select></div></div><div class="field"><label for="taskSubs">Subtasks, one per line</label><textarea id="taskSubs" placeholder="Read the section&#10;Make flashcards"></textarea></div><div class="field"><label for="taskNotes">Notes (optional)</label><textarea id="taskNotes"></textarea></div><div class="actions"><button class="primary" type="submit">Save task</button><button type="button" data-close="taskDlg">Cancel</button></div></form></dialog>
+<dialog id="authDlg"><div class="modalhead"><h2>Cloud sync</h2><button type="button" data-close="authDlg" aria-label="Close">✕</button></div><p class="tiny">Sign in to sync your planner across devices. Your data remains private to your account.</p><form id="authForm"><div class="field"><label for="authEmail">Email</label><input id="authEmail" type="email" required autocomplete="email"></div><div class="field"><label for="authPassword">Password</label><input id="authPassword" type="password" required minlength="6" autocomplete="current-password"></div><div class="actions"><button class="primary" type="submit">Sign in</button><button type="button" id="authSignup">Create account</button><button type="button" id="authSignout" class="danger hidden">Sign out</button></div><div class="tiny" id="authMessage" aria-live="polite" style="margin-top:9px"></div></form></dialog>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.89.0"></script>
 <script>
 'use strict';
 const $=id=>document.getElementById(id),KEY='personal-command-center-blocks-v3';
@@ -35,8 +37,89 @@ let db={days:{},tasks:{},events:[],reviews:[]},dayKey=iso(),view='today',hideDon
 const GITA_COUNTS=[47,72,43,42,29,47,30,28,34,42,55,20,35,27,20,24,28,78];
 const GITA_API='https://vedicscriptures.github.io/bhagavad-gita/';
 const GITA_CACHE_KEY='planner-gita-last-verse-v1';
+
+const SUPABASE_URL='https://pqcuariplmspcjkchyem.supabase.co';
+const SUPABASE_PUBLISHABLE_KEY='sb_publishable_rdJaFlT9r9WazDv1NoMGYA_TaQBlskZ';
+const cloudClient=window.supabase?.createClient(SUPABASE_URL,SUPABASE_PUBLISHABLE_KEY);
+let cloudUser=null,cloudReady=false,cloudSaveTimer=null,cloudSyncUser=null;
+function setCloudStatus(message){$('cloudStatus').textContent=message}
+function updateCloudUI(){
+ const signedIn=!!cloudUser;
+ $('cloudAccount').textContent=signedIn?'Account · '+(cloudUser.email||'Signed in'):'Sign in to sync';
+ $('authSignout').classList.toggle('hidden',!signedIn);
+ $('authMessage').textContent=signedIn?'Signed in as '+(cloudUser.email||'your account'):'';
+ if(!signedIn)setCloudStatus('Cloud sync not connected');
+}
+function hasPlannerContent(x){
+ return Object.keys(x.days||{}).length>0||Object.keys(x.tasks||{}).length>0||(x.events||[]).length>0||(x.reviews||[]).length>0;
+}
+function queueCloudSave(){
+ if(!cloudClient||!cloudUser||!cloudReady)return;
+ clearTimeout(cloudSaveTimer);
+ setCloudStatus('Changes saved locally · cloud sync pending');
+ cloudSaveTimer=setTimeout(cloudSaveNow,900);
+}
+async function cloudSaveNow(){
+ if(!cloudClient||!cloudUser||!cloudReady)return;
+ const userId=cloudUser.id;
+ const snapshot=JSON.parse(JSON.stringify(db));
+ setCloudStatus('Syncing to cloud…');
+ const {error}=await cloudClient.from('planner_data').upsert({user_id:userId,data:snapshot,updated_at:new Date().toISOString()},{onConflict:'user_id'});
+ if(error){setCloudStatus('Cloud sync error · '+error.message);return}
+ setCloudStatus('Synced to cloud · '+new Date().toLocaleTimeString([], {hour:'numeric',minute:'2-digit'}));
+}
+async function syncCloudForUser(user){
+ if(!cloudClient||!user||cloudSyncUser===user.id)return;
+ cloudSyncUser=user.id;cloudReady=false;cloudUser=user;updateCloudUI();setCloudStatus('Checking your cloud backup…');
+ try{
+  const {data:row,error}=await cloudClient.from('planner_data').select('data,updated_at').eq('user_id',user.id).maybeSingle();
+  if(error)throw error;
+  if(row&&row.data){
+   const local=JSON.stringify(db),remote=JSON.stringify(row.data);
+   if(local!==remote&&hasPlannerContent(db)){
+    const useCloud=confirm('A cloud planner already exists (last updated '+new Date(row.updated_at).toLocaleString()+').\n\nChoose OK to load the cloud copy onto this device. Choose Cancel to keep this device’s planner and upload it to the cloud. Export a backup first if you want both copies.');
+    if(useCloud){db={days:{},tasks:{},events:[],reviews:[],...row.data};normalize();localStorage.setItem(KEY,JSON.stringify(db));render()}
+    else{const {error:uploadError}=await cloudClient.from('planner_data').upsert({user_id:user.id,data:db,updated_at:new Date().toISOString()},{onConflict:'user_id'});if(uploadError)throw uploadError}
+   }else{
+    db={days:{},tasks:{},events:[],reviews:[],...row.data};normalize();localStorage.setItem(KEY,JSON.stringify(db));render();
+   }
+  }else{
+   const {error:uploadError}=await cloudClient.from('planner_data').upsert({user_id:user.id,data:db,updated_at:new Date().toISOString()},{onConflict:'user_id'});
+   if(uploadError)throw uploadError;
+  }
+  cloudReady=true;setCloudStatus('Synced · '+(user.email||'your account'));$('saveStatus').textContent='Saved locally and synced to cloud';
+ }catch(error){setCloudStatus('Cloud sync error · '+(error.message||String(error)));cloudReady=false}
+}
+if(cloudClient){
+ cloudClient.auth.onAuthStateChange((event,session)=>{
+  if(session?.user){if(cloudSyncUser!==session.user.id)syncCloudForUser(session.user)}
+  else{cloudUser=null;cloudReady=false;cloudSyncUser=null;updateCloudUI()}
+ });
+}
+$('cloudAccount').onclick=()=>{updateCloudUI();$('authDlg').showModal()};
+$('authForm').onsubmit=async e=>{
+ e.preventDefault();if(!cloudClient){$('authMessage').textContent='Cloud client failed to load. Refresh the page and try again.';return}
+ const email=$('authEmail').value.trim(),password=$('authPassword').value;
+ $('authMessage').textContent='Signing in…';
+ const {error}=await cloudClient.auth.signInWithPassword({email,password});
+ $('authMessage').textContent=error?error.message:'Signed in. Preparing your cloud planner…';
+};
+$('authSignup').onclick=async()=>{
+ if(!cloudClient){$('authMessage').textContent='Cloud client failed to load. Refresh the page and try again.';return}
+ const email=$('authEmail').value.trim(),password=$('authPassword').value;
+ if(!email||password.length<6){$('authMessage').textContent='Enter a valid email and a password with at least 6 characters.';return}
+ $('authMessage').textContent='Creating account…';
+ const {data,error}=await cloudClient.auth.signUp({email,password});
+ $('authMessage').textContent=error?error.message:(data.session?'Account created. Signing you in…':'Account created. Check your email to confirm, then sign in.');
+};
+$('authSignout').onclick=async()=>{
+ if(!cloudClient)return;
+ const {error}=await cloudClient.auth.signOut();
+ $('authMessage').textContent=error?error.message:'Signed out.';
+};
+
 function iso(d=new Date()){return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10)}function uid(){return crypto.randomUUID?crypto.randomUUID():Math.random().toString(36).slice(2,11)}function day(k=dayKey){return db.days[k]||(db.days[k]={blocks:[],notes:''})}function min(t){let [h,m]=t.split(':').map(Number);return Number(h)*60+Number(m)}function dur(b){return Math.max(0,min(b.end)-min(b.start))}function allBlocks(k){return db.days[k]?.blocks||[]}function allTasks(){return Object.values(db.tasks||{})}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(db));$('saveStatus').textContent='Saved locally in this browser';return true}catch(e){$('saveStatus').textContent='Storage unavailable. Export a backup before closing.';return false}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(db));$('saveStatus').textContent='Saved locally on this device';queueCloudSave();return true}catch(e){$('saveStatus').textContent='Storage unavailable. Export a backup before closing.';return false}}
 function isBreak(name,tag){return /\bbreak\b/i.test(String(name||''))||/\bbreak\b/i.test(String(tag||''))}
 function ensureTask(t){if(!t.id)t.id=uid();db.tasks[t.id]=t;return t.id}
 function taskIds(b){if(!Array.isArray(b.taskIds))b.taskIds=[];return b.taskIds}
