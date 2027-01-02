@@ -224,7 +224,7 @@ dialog::backdrop{background:#05070bb8;backdrop-filter:blur(5px)}
 .today-task-row button{padding:5px 8px;font-size:10px}
 .app-sidebar.is-collapsed{width:76px;padding-left:10px;padding-right:10px}
 .app-sidebar.is-collapsed~.workspace-shell{min-width:0}
-.app-shell:has(.app-sidebar.is-collapsed){grid-template-columns:76px minmax(0,1fr)}
+.app-shell:has(.app-sidebar.is-collapsed){grid-template-columns:76px 8px minmax(0,1fr)}
 .app-sidebar.is-collapsed .sidebar-brand-copy,.app-sidebar.is-collapsed .sidebar-label,.app-sidebar.is-collapsed .sidebar-group button span,.app-sidebar.is-collapsed .sidebar-bottom .account-actions,.app-sidebar.is-collapsed .sidebar-bottom>#dataOpen,.app-sidebar.is-collapsed .sidebar-focus .focus-label{display:none}
 .app-sidebar.is-collapsed .sidebar-brand{padding:4px 8px 17px}.app-sidebar.is-collapsed .sidebar-group>button{justify-content:center;padding:8px 4px!important;font-size:0}.app-sidebar.is-collapsed .sidebar-group>button::first-letter{font-size:17px}
 .app-sidebar.is-collapsed .sidebar-mark{margin:auto}.app-sidebar.is-collapsed .sidebar-collapse{right:3px;top:4px}
@@ -308,6 +308,73 @@ dialog::backdrop{background:#05070bb8;backdrop-filter:blur(5px)}
 @media(max-width:1180px){.workspace-shell{grid-template-columns:minmax(0,1fr) 300px;grid-template-rows:58px minmax(0,1fr)}.workspace-tools{display:none}.workspace-schedule{grid-column:2}.workspace-shell>main{grid-column:1}}
 @media(max-width:850px){.app-shell{display:block}.app-sidebar{position:sticky;top:0;height:auto;min-height:0;padding:8px 10px;gap:8px}.sidebar-brand{padding:0;border:0}.sidebar-brand-copy,.sidebar-collapse,.sidebar-bottom,.sidebar-quick{display:none}.sidebar-group{display:flex;overflow-x:auto}.sidebar-label{display:none}.sidebar-group>button{width:auto;min-width:max-content}.workspace-shell{height:auto;min-height:100vh;display:flex;flex-direction:column;overflow:visible}.workspace-topbar{position:sticky;top:0;height:auto;min-height:54px;padding:6px 10px;gap:10px;flex-wrap:wrap}.workspace-tabstrip{min-height:42px;max-width:100%}.workspace-date-controls{margin-left:0}.workspace-shell>main{overflow:visible;padding:14px 12px 24px}.workspace-tools{display:block;overflow:visible;border:0;border-top:1px solid var(--line)}.workspace-schedule{min-height:420px;overflow:visible;border-top:1px solid var(--line)}.schedule-rail-panel{min-height:400px}.workspace-tools-inner{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.workspace-tools-inner{grid-template-columns:1fr}.workspace-overview-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.workspace-date-controls .toolbar{flex-wrap:wrap}}
+
+
+/* Refined four-section workspace: calmer density, clear controls, draggable dividers */
+:root{--nav-width:218px;--tools-width:258px;--schedule-width:322px}
+body{font-size:13px;line-height:1.52}
+.app-shell{grid-template-columns:var(--nav-width) 8px minmax(0,1fr);gap:0}
+.app-sidebar{padding:21px 13px 15px;gap:17px}
+.workspace-shell{height:100vh;min-height:0;max-width:none;width:100%;padding:0;display:grid;grid-template-columns:minmax(360px,1fr) 8px var(--tools-width) 8px var(--schedule-width);grid-template-rows:58px minmax(0,1fr);overflow:hidden;gap:0}
+.workspace-topbar{grid-column:1/-1;grid-row:1;display:flex;align-items:center;justify-content:flex-end;padding:0 20px;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--panel2),transparent 4%);min-width:0;z-index:20}
+.workspace-date-controls{margin-left:auto;display:flex;align-items:center;gap:9px;min-width:0}
+.workspace-date-controls .header-meta{display:flex;gap:8px}
+.workspace-date-controls .toolbar{gap:7px}
+.workspace-shell>main{grid-column:1;grid-row:2;min-width:0;min-height:0;max-width:none;width:100%;margin:0;padding:20px 20px 34px;overflow-y:auto}
+.workspace-tools{grid-column:3;grid-row:2;min-width:0;min-height:0;overflow-y:auto;border-left:1px solid var(--line);border-right:1px solid var(--line);padding:16px 13px;background:color-mix(in srgb,var(--panel2),transparent 22%)}
+.workspace-schedule{grid-column:5;grid-row:2;min-width:0;min-height:0;overflow:hidden;padding:14px;background:color-mix(in srgb,var(--panel2),transparent 32%)}
+.workspace-resizer{position:relative;z-index:25;min-width:8px;grid-row:2;cursor:col-resize;touch-action:none;background:transparent;outline:none}
+.workspace-resizer::after{content:"";position:absolute;top:0;bottom:0;left:3px;width:2px;border-radius:3px;background:color-mix(in srgb,var(--muted),transparent 76%);transition:background .15s,width .15s,left .15s}
+.workspace-resizer:hover::after,.workspace-resizer.dragging::after{left:2px;width:4px;background:var(--accent)}
+.resize-navigation{grid-column:2;grid-row:1}
+.resize-main-tools{grid-column:2}
+.resize-tools-schedule{grid-column:4}
+body.resizing-panels,body.resizing-panels *{cursor:col-resize!important;user-select:none!important}
+.app-sidebar .nav-icon{display:inline-flex!important;align-items:center;justify-content:center;width:20px;height:20px;flex:0 0 20px;color:currentColor;background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+.app-sidebar .nav-icon svg{display:block;width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.sidebar-group>button{min-height:39px;height:39px;gap:12px;padding:7px 10px!important;border-radius:9px;font-size:12px}
+.sidebar-group>button .nav-label{font-size:12px;line-height:1.3}
+.sidebar-mark{width:34px;height:34px;border-radius:10px;font-size:18px}
+.sidebar-brand-title{font-size:15px}
+.workspace-tools-inner{gap:12px}
+.workspace-tools-inner>.panel{padding:14px}
+#scheduleRailPanel{padding:14px!important}
+#scheduleRailPanel .block{margin:7px 0}
+#scheduleRailPanel .blockhead{padding:8px 9px 7px}
+#todayView .panel{padding:15px}
+#todayView .panelhead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#todayView .panelhead>h2,#todayView .panelhead>.title{min-width:0;flex:1 1 180px;margin:0}
+#todayView .panelhead>.actions{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));align-items:stretch;justify-content:stretch;gap:7px;width:min(100%,520px);margin-left:auto}
+#todayView .panelhead>.actions button{display:inline-flex!important;align-items:center;justify-content:center;text-align:center;width:100%;min-width:0;height:37px;min-height:37px;padding:7px 8px!important;margin:0!important;line-height:1.15;white-space:nowrap;border-radius:9px;font-size:11px}
+.panelhead .actions{align-items:stretch}
+.panelhead .actions button{display:inline-flex;align-items:center;justify-content:center;text-align:center;min-height:36px;line-height:1.2}
+.workspace-section-head{margin-bottom:16px}
+.workspace-section-head h2{font-size:23px}
+@media(max-width:1150px){
+ :root{--tools-width:230px;--schedule-width:285px}
+ .workspace-shell{grid-template-columns:minmax(320px,1fr) 8px var(--tools-width) 8px var(--schedule-width)}
+}
+@media(max-width:900px){
+ .app-shell{grid-template-columns:var(--nav-width) 7px minmax(0,1fr)}
+ .workspace-shell{height:auto;min-height:100vh;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto auto;overflow:visible}
+ .workspace-topbar{grid-column:1;grid-row:1;min-height:56px;position:sticky;top:0}
+ .workspace-shell>main{grid-column:1;grid-row:2;overflow:visible;padding:17px 16px}
+ .workspace-tools{grid-column:1;grid-row:3;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:visible}
+ .workspace-schedule{grid-column:1;grid-row:4;overflow:visible}
+ .workspace-resizer{display:none}
+}
+@media(max-width:650px){
+ .app-shell{display:block}
+ .app-sidebar{position:relative;height:auto;min-height:0;padding:12px;gap:10px}
+ .sidebar-brand{padding-bottom:9px}
+ .sidebar-group{display:flex;flex-wrap:wrap;gap:5px}
+ .sidebar-label{width:100%}
+ .sidebar-group>button{width:auto;min-width:0}
+ .sidebar-bottom{display:flex;flex-wrap:wrap;margin-top:0}
+ .workspace-shell>header.site-header{position:relative}
+ .workspace-topbar{padding:8px 12px}
+ .workspace-date-controls{width:100%;justify-content:space-between;flex-wrap:wrap}
+}
 
 </style>
 </head>
@@ -488,7 +555,15 @@ function initDesktopWorkspace(){
  brandCopy.innerHTML='<div class="sidebar-brand-title">My workspace</div><div class="sidebar-brand-sub">Plan with intention</div>';
  brandWrap.append(mark,brandCopy);sidebar.append(brandWrap);
  const collapse=document.createElement('button');collapse.className='sidebar-collapse';collapse.type='button';collapse.textContent='‹';collapse.title='Collapse sidebar';collapse.setAttribute('aria-label','Collapse sidebar');sidebar.append(collapse);
- const icons={today:'☀',week:'▦',month:'▦',tasks:'☷',learning:'◌',growth:'✦',analytics:'▥'};
+ const icons={
+  today:'<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>',
+  week:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 9h18M8 13h3m-3 4h3m3-4h3"/></svg>',
+  month:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 9h18M8 13h.01M12 13h.01M16 13h.01M8 17h.01M12 17h.01"/></svg>',
+  tasks:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 7 2 2 4-4M12 7h8M4 17l2 2 4-4m2 2h8"/></svg>',
+  learning:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A3.5 3.5 0 0 1 7.5 2H20v17H7.5A3.5 3.5 0 0 0 4 22zM4 5.5v13A3.5 3.5 0 0 1 7.5 15H20"/></svg>',
+  growth:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V11m0 4C5 15 3 10 4 4c6 0 10 2 10 8m-2 3c0-5 3-8 8-9 1 6-1 10-8 11"/></svg>',
+  analytics:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10m5 10V4m5 16v-7m5 7V7M2 20h20"/></svg>'
+};
  const groups=[{label:'PLAN',views:['today','week','month']},{label:'ORGANIZE',views:['tasks','learning']},{label:'TRACK',views:['growth','analytics']}];
  groups.forEach(group=>{const section=document.createElement('section');section.className='sidebar-group';const label=document.createElement('div');label.className='sidebar-label';label.textContent=group.label;section.append(label);group.views.forEach(v=>{const b=nav.querySelector('[data-view="'+v+'"]');if(b){b.title=b.textContent.trim();b.innerHTML='<span class="nav-icon" aria-hidden="true">'+icons[v]+'</span><span class="nav-label">'+({today:'Today',week:'Week',month:'Month',tasks:'All tasks',learning:'Learning',growth:'Goals & habits',analytics:'Analytics'}[v])+'</span>';section.append(b)}});sidebar.append(section)});
  const quick=document.createElement('section');quick.className='sidebar-quick';quick.innerHTML='<div class="sidebar-label">QUICK CREATE</div>';
@@ -502,18 +577,6 @@ function initDesktopWorkspace(){
  if(data)bottom.append(data);if(account)bottom.append(account);sidebar.append(bottom);
  const workspace=document.createElement('div');workspace.className='workspace-shell';
  const topbar=document.createElement('div');topbar.className='workspace-topbar';
- const wordmark=document.createElement('div');wordmark.className='workspace-wordmark';wordmark.innerHTML='Tasks<span class="period">.</span>';topbar.append(wordmark);
- const tabstrip=document.createElement('div');tabstrip.className='workspace-tabstrip';tabstrip.setAttribute('role','tablist');tabstrip.setAttribute('aria-label','Open workspaces');
- const openTabs=[['today','Today'],['growth','Goals & Habits'],['analytics','Analytics'],['focus','Focus & Timer']];
- function activateWorkspaceTab(key){tabstrip.querySelectorAll('[data-workspace-tab]').forEach(t=>t.classList.toggle('active',t.dataset.workspaceTab===key))}
- function addWorkspaceTab(key,label){if(tabstrip.querySelector('[data-workspace-tab="'+key+'"]')){activateWorkspaceTab(key);return}
-  const tab=document.createElement('button');tab.type='button';tab.className='workspace-tab';tab.dataset.workspaceTab=key;tab.innerHTML='<span class="workspace-tab-label"></span><span class="workspace-tab-close" aria-label="Close tab">×</span>';tab.querySelector('.workspace-tab-label').textContent=label;
-  tab.onclick=e=>{if(e.target.classList.contains('workspace-tab-close')){if(key==='today')return;tab.remove();if(tab.classList.contains('active')){activateWorkspaceTab('today');setView('today')}return}activateWorkspaceTab(key);if(key==='focus'){$('focusToggle')?.click();$('timer')?.scrollIntoView({block:'nearest'})}else setView(key)};
-  tabstrip.append(tab);activateWorkspaceTab(key)
- }
- openTabs.forEach(([k,l])=>addWorkspaceTab(k,l));
- const plus=document.createElement('button');plus.type='button';plus.className='workspace-tab-plus';plus.textContent='+';plus.title='Open another workspace';plus.onclick=()=>{const choices=[['week','This Week'],['month','Month'],['tasks','All Tasks'],['learning','Learning']];const next=choices.find(([k])=>!tabstrip.querySelector('[data-workspace-tab="'+k+'"]'));if(next)addWorkspaceTab(next[0],next[1]);else addWorkspaceTab('today','Today')};tabstrip.append(plus);
- topbar.append(tabstrip);
  const headerBottom=header.querySelector('.header-bottom');if(headerBottom){headerBottom.classList.add('workspace-date-controls');topbar.append(headerBottom)}
  header.remove();
  const tools=document.createElement('aside');tools.className='workspace-tools';tools.setAttribute('aria-label','Daily tools');
@@ -530,7 +593,10 @@ function initDesktopWorkspace(){
   center.innerHTML='<div class="workspace-section-head"><div><div class="eyebrow">YOUR DAY</div><h2 id="selectedWorkspaceTitle">Daily overview</h2><div class="hint" id="selectedWorkspaceSubtitle">Select a block from the schedule to see its tasks.</div></div><button type="button" id="workspaceClearSelection">Overview</button></div><div id="selectedWorkspaceContent"></div>';
   layout.replaceChildren(center);
   $('workspaceClearSelection').onclick=()=>{selectedScheduleItem=null;renderSelectedScheduleWorkspace()};
-  workspace.append(main,tools,scheduleCol);
+  workspace.append(main);
+  const splitMainTools=document.createElement('div');splitMainTools.className='workspace-resizer resize-main-tools';splitMainTools.setAttribute('role','separator');splitMainTools.setAttribute('aria-orientation','vertical');splitMainTools.setAttribute('aria-label','Resize main workspace and tools');
+  const splitToolsSchedule=document.createElement('div');splitToolsSchedule.className='workspace-resizer resize-tools-schedule';splitToolsSchedule.setAttribute('role','separator');splitToolsSchedule.setAttribute('aria-orientation','vertical');splitToolsSchedule.setAttribute('aria-label','Resize tools and schedule');
+  workspace.append(splitMainTools,tools,splitToolsSchedule,scheduleCol);
   nav.remove();
   // Hide the legacy Today schedule container from the central content; its schedule panel now lives in the right rail.
   main.querySelectorAll('section[id$="View"]').forEach(v=>{if(v.id!=='todayView')return});
@@ -539,7 +605,15 @@ function initDesktopWorkspace(){
  const shellContent=document.createElement('div');shellContent.className='workspace-content-grid';
  // main/tools/schedule are placed in the grid directly.
  workspace.insertBefore(topbar,workspace.firstChild);
- shell.append(sidebar,workspace);document.body.insertBefore(shell,document.body.firstChild);
+ const navResizer=document.createElement('div');navResizer.className='workspace-resizer resize-navigation';navResizer.setAttribute('role','separator');navResizer.setAttribute('aria-orientation','vertical');navResizer.setAttribute('aria-label','Resize navigation');
+ shell.append(sidebar,navResizer,workspace);document.body.insertBefore(shell,document.body.firstChild);
+ const setResize=(key,value)=>{const min=key==='plannerNavWidth'?170:key==='plannerToolsWidth'?190:240;const max=key==='plannerNavWidth'?340:key==='plannerToolsWidth'?420:520;const v=Math.max(min,Math.min(max,Math.round(value)));document.documentElement.style.setProperty(key==='plannerNavWidth'?'--nav-width':key==='plannerToolsWidth'?'--tools-width':'--schedule-width',v+'px');try{localStorage.setItem(key,String(v))}catch(_){}return v};
+ const getResize=(key,fallback)=>{try{const v=Number(localStorage.getItem(key));return Number.isFinite(v)&&v>0?v:fallback}catch(_){return fallback}};
+ setResize('plannerNavWidth',getResize('plannerNavWidth',218));setResize('plannerToolsWidth',getResize('plannerToolsWidth',258));setResize('plannerScheduleWidth',getResize('plannerScheduleWidth',322));
+ function bindResize(handle,key,readStart,apply){let active=false,startX=0,startValue=0;handle.addEventListener('pointerdown',e=>{if(e.button!==0)return;active=true;startX=e.clientX;startValue=readStart();handle.classList.add('dragging');handle.setPointerCapture?.(e.pointerId);document.body.classList.add('resizing-panels');e.preventDefault()});handle.addEventListener('pointermove',e=>{if(!active)return;apply(startValue+(e.clientX-startX))});const stop=()=>{if(!active)return;active=false;handle.classList.remove('dragging');document.body.classList.remove('resizing-panels')};handle.addEventListener('pointerup',stop);handle.addEventListener('pointercancel',stop)}
+ bindResize(navResizer,'plannerNavWidth',()=>sidebar.getBoundingClientRect().width,v=>setResize('plannerNavWidth',v));
+ bindResize(splitMainTools,'plannerToolsWidth',()=>tools.getBoundingClientRect().width,v=>setResize('plannerToolsWidth',Number(getComputedStyle(document.documentElement).getPropertyValue('--tools-width').replace('px',''))-(v-tools.getBoundingClientRect().width)));
+ bindResize(splitToolsSchedule,'plannerScheduleWidth',()=>scheduleCol.getBoundingClientRect().width,v=>setResize('plannerScheduleWidth',Number(getComputedStyle(document.documentElement).getPropertyValue('--schedule-width').replace('px',''))-(v-scheduleCol.getBoundingClientRect().width)));
  let collapsed=false;try{collapsed=localStorage.getItem('plannerSidebarCollapsed')==='1'}catch(_){}
  if(collapsed){sidebar.classList.add('is-collapsed');collapse.textContent='›';collapse.title='Expand sidebar'}
  collapse.onclick=()=>{const is=sidebar.classList.toggle('is-collapsed');collapse.textContent=is?'›':'‹';collapse.title=is?'Expand sidebar':'Collapse sidebar';try{localStorage.setItem('plannerSidebarCollapsed',is?'1':'0')}catch(_){}};
