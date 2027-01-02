@@ -273,7 +273,7 @@ html,body{min-height:100%;overflow-x:hidden}
 .sidebar-top{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0}
 .sidebar-top .brand-block{min-width:0}
 .sidebar-top h1{font-size:35px}
-.sidebar-toggle{flex:0 0 34px;width:34px;height:34px;padding:0;border-radius:10px;font-size:20px;line-height:1}
+
 .sidebar-content{display:flex;flex-direction:column;gap:15px;min-width:0}
 .app-sidebar .account-actions{display:grid;grid-template-columns:1fr;justify-content:stretch;gap:8px}
 .app-sidebar .account-actions>button{width:100%;justify-content:center}
@@ -298,20 +298,20 @@ html,body{min-height:100%;overflow-x:hidden}
 .app-main{min-width:0;width:100%;max-width:1600px;margin:0 auto;padding:22px clamp(18px,2.2vw,36px) 0}
 .app-main main{max-width:none;width:100%;margin:0;padding:0}
 .app-main footer{padding:25px 10px}
-.app-sidebar.collapsed{width:76px;padding:18px 10px}
-.app-shell:has(.app-sidebar.collapsed){grid-template-columns:76px minmax(0,1fr)}
-.app-sidebar.collapsed .sidebar-top{flex-direction:column;gap:12px}
-.app-sidebar.collapsed .sidebar-top .brand-block{display:none}
-.app-sidebar.collapsed .sidebar-content{display:none}
-.app-sidebar.collapsed .sidebar-toggle{transform:rotate(180deg)}
-body.focusmode .app-sidebar{width:76px;padding:18px 10px}
-body.focusmode .app-shell{grid-template-columns:76px minmax(0,1fr)}
-body.focusmode .app-sidebar .sidebar-top{flex-direction:column}
-body.focusmode .app-sidebar .sidebar-top .brand-block,body.focusmode .app-sidebar .sidebar-content{display:none}
-body.focusmode .app-sidebar .sidebar-toggle{transform:rotate(180deg)}
+
+.app-shell:has(
+
+
+
+
+
+
+
+
+
 @media(max-width:1050px){
  .app-shell{grid-template-columns:260px minmax(0,1fr)}
- .app-shell:has(.app-sidebar.collapsed){grid-template-columns:70px minmax(0,1fr)}
+ .app-shell:has(
  .app-sidebar{padding:18px 12px}
  .app-main{padding:18px 16px 0}
 }
@@ -320,19 +320,19 @@ body.focusmode .app-sidebar .sidebar-toggle{transform:rotate(180deg)}
  .app-sidebar{position:sticky;top:0;width:100%;height:auto;min-height:0;max-height:none;overflow:visible;padding:10px 12px;border-right:0;border-bottom:1px solid var(--line)}
  .sidebar-top{gap:12px}
  .sidebar-top h1{font-size:29px}
- .sidebar-content{display:none}
- .app-sidebar.mobile-open .sidebar-content{display:flex;padding-top:12px;max-height:calc(100dvh - 76px);overflow-y:auto}
- .app-sidebar.collapsed .sidebar-content{display:none}
- .app-sidebar.collapsed{width:100%;padding:10px 12px}
- .app-sidebar.collapsed .sidebar-top{flex-direction:row}
- .app-sidebar.collapsed .sidebar-top .brand-block{display:flex}
- .app-sidebar.collapsed .sidebar-toggle{transform:none}
- body.focusmode .app-shell{display:block}
- body.focusmode .app-sidebar{width:100%;height:auto;min-height:0;padding:10px 12px}
- body.focusmode .app-sidebar .sidebar-top{flex-direction:row}
- body.focusmode .app-sidebar .sidebar-top .brand-block{display:flex}
- body.focusmode .app-sidebar .sidebar-content{display:none}
- body.focusmode .app-sidebar .sidebar-toggle{transform:none}
+ .sidebar-content{display:flex}
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
  .app-main{padding:14px 12px 0}
 }
 
@@ -346,57 +346,32 @@ body.focusmode .app-sidebar .sidebar-toggle{transform:rotate(180deg)}
 .app-sidebar .progress{margin:6px 0 4px;height:5px}
 .app-sidebar #heroCaption{font-size:10px;line-height:1.25}
 .app-sidebar .sidebar-nav{margin-top:0}
-.app-sidebar.collapsed .sidebar-nav{display:flex;flex-direction:column;gap:6px;width:100%;padding:0;border:0;background:transparent}
-.app-sidebar.collapsed .sidebar-nav button{display:flex;align-items:center;justify-content:center;width:54px;height:46px;min-height:46px;padding:0;margin:0 auto;font-size:0;line-height:1;overflow:hidden}
-.app-sidebar.collapsed .sidebar-nav button::before{content:attr(data-icon);font-size:20px;line-height:1}
-.app-sidebar.collapsed .sidebar-nav button#focusToggle{font-size:0}
-.app-sidebar.collapsed .sidebar-nav button#focusToggle::before{content:"◎";font-size:20px}
-.app-sidebar.collapsed .sidebar-nav button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-body.focusmode .app-sidebar .sidebar-nav{display:flex}
-body.focusmode .app-sidebar .sidebar-nav button{width:54px;height:46px;min-height:46px;margin:0 auto;padding:0;justify-content:center;font-size:0}
-body.focusmode .app-sidebar .sidebar-nav button::before{content:attr(data-icon);font-size:20px}
+
+
+
+
+
+
+
+
+
 @media(max-width:760px){
- .app-sidebar .sidebar-nav{display:none}
- .app-sidebar.mobile-open .sidebar-nav{display:flex;flex-direction:column;gap:4px;padding:6px}
- .app-sidebar.mobile-open .sidebar-nav button{width:100%;min-height:38px;text-align:left;justify-content:flex-start;padding:8px 11px;font-size:14px}
- .app-sidebar.mobile-open .sidebar-nav button::before{content:none}
- .app-sidebar.collapsed .sidebar-nav{display:none}
- .app-sidebar.mobile-open.collapsed .sidebar-nav{display:flex}
- body.focusmode .app-sidebar .sidebar-nav{display:none}
+ .app-sidebar .sidebar-nav{display:flex}
+ 
+ 
+ 
+ 
+ 
+ 
 }
 
 /* Keep the view shortcuts accessible in the icon-only sidebar.
    They live inside .sidebar-content, so that wrapper must remain visible. */
 @media(min-width:761px){
- .app-sidebar.collapsed .sidebar-content,
- body.focusmode .app-sidebar .sidebar-content{
-  display:flex!important;
-  flex:0 0 auto;
-  flex-direction:column;
-  gap:0;
-  width:100%;
-  min-width:0;
- }
- .app-sidebar.collapsed .sidebar-content>*:not(.sidebar-nav),
- body.focusmode .app-sidebar .sidebar-content>*:not(.sidebar-nav){
-  display:none!important;
- }
- .app-sidebar.collapsed .sidebar-content .sidebar-nav,
- body.focusmode .app-sidebar .sidebar-content .sidebar-nav{
-  display:flex!important;
-  visibility:visible!important;
-  opacity:1!important;
-  pointer-events:auto!important;
-  position:relative;
-  z-index:2;
- }
- .app-sidebar.collapsed .sidebar-content .sidebar-nav button,
- body.focusmode .app-sidebar .sidebar-content .sidebar-nav button{
-  display:flex!important;
-  visibility:visible!important;
-  opacity:1!important;
-  pointer-events:auto!important;
- }
+ 
+ 
+ 
+ 
 }
 .app-sidebar .toolbar>button{
  min-height:44px;
@@ -412,20 +387,44 @@ body.focusmode .app-sidebar .sidebar-nav button::before{content:attr(data-icon);
 </head>
 <body>
 <div class="app-shell"><aside class="app-sidebar" id="appSidebar" aria-label="Workspace sidebar">
-<div class="sidebar-top"><div class="brand-block"><div class="eyebrow">Your personal workspace</div><h1>Tasks<span class="period">.</span></h1></div><button id="sidebarToggle" class="sidebar-toggle" type="button" aria-label="Collapse sidebar" aria-expanded="true" title="Collapse sidebar">‹</button></div>
+<div class="sidebar-top"><div class="brand-block"><div class="eyebrow">Your personal workspace</div><h1>Tasks<span class="period">.</span></h1></div></div>
 <div class="sidebar-content">
 <div class="account-actions"><button id="settingsOpen" type="button">⚙ Settings</button><button class="profile-chip" id="cloudAccount" type="button"><span class="avatar" id="profileAvatar">P</span><span class="profile-copy"><span id="profileName">Profile</span><span class="tiny" id="profileAccountLabel">Not signed in</span></span></button></div>
 <div class="header-meta"><div class="sub" id="subtitle"></div><div class="status-line"><span class="muted" id="saveStatus" aria-live="polite"></span><span class="tiny" id="cloudStatus">Cloud sync not connected</span></div></div>
 <div class="toolbar"><div class="datebox"><button id="prev" aria-label="Previous day">‹</button><input type="date" id="date" aria-label="Selected date"><button id="next" aria-label="Next day">›</button></div><button id="today">Today</button><button id="dataOpen" type="button">↗ Data & backups</button></div>
-<section class="hero sidebar-hero"><div class="stats"><div class="stat"><div class="num" id="nblocks">0</div><div class="lbl">Blocks planned</div></div><div class="stat"><div class="num" id="pct">0%</div><div class="lbl">Tasks completed</div></div><div class="stat"><div class="num" id="hours">0h</div><div class="lbl">Scheduled time</div></div><div class="stat"><div class="num" id="left">0</div><div class="lbl">Tasks remaining</div></div></div><div class="progress"><div id="bar"></div></div><div class="tiny" id="heroCaption"></div></section>
-<nav class="tabs sidebar-nav" aria-label="Planner views"><button data-view="today" data-icon="☀" aria-label="Today" title="Today" class="active">☀ Today</button><button data-view="week" data-icon="▦" aria-label="Week" title="Week">▦ Week</button><button data-view="month" data-icon="▦" aria-label="Month" title="Month">▦ Month</button><button data-view="tasks" data-icon="☷" aria-label="All tasks" title="All tasks">☷ All tasks</button><button data-view="learning" data-icon="◌" aria-label="Learning" title="Learning">◌ Learning</button><button data-view="growth" data-icon="✦" aria-label="Goals and habits" title="Goals & habits">✦ Goals & habits</button><button data-view="analytics" data-icon="▥" aria-label="Analytics" title="Analytics">▥ Analytics</button><button id="focusToggle" data-icon="◎" aria-label="Focus mode" title="Focus mode" type="button" aria-pressed="false">◎ Focus mode</button></nav>
+<section class="panel"><div class="panelhead"><div><h2>Block timer</h2><div class="hint">Current block or next block.</div></div></div><div class="timer"><div class="timerstate" id="timerState">YOUR DAY</div><div class="clock" id="clock">--:--</div><div class="timerdesc" id="clockDate"></div></div></section>
+
+<nav class="tabs sidebar-nav" aria-label="Planner views"><button data-view="today" data-icon="☀" aria-label="Today" title="Today" class="active">☀ Today</button><button data-view="week" data-icon="▦" aria-label="Week" title="Week">▦ Week</button><button data-view="month" data-icon="▦" aria-label="Month" title="Month">▦ Month</button><button data-view="tasks" data-icon="☷" aria-label="All tasks" title="All tasks">☷ All tasks</button><button data-view="learning" data-icon="◌" aria-label="Learning" title="Learning">◌ Learning</button><button data-view="growth" data-icon="✦" aria-label="Goals and habits" title="Goals & habits">✦ Goals & habits</button><button data-view="analytics" data-icon="▥" aria-label="Analytics" title="Analytics">▥ Analytics</button></nav>
 </div></aside><div class="app-main">
 <main>
 
-
-<section id="todayView"><div class="layout"><div><section class="panel"><div class="panelhead"><div><h2>Today's schedule</h2><div class="hint" id="caption">Build your day in blocks.</div></div><div class="actions"><button id="hideDone">Hide completed</button><button id="addBreak">☕ Break</button><button class="primary" id="addBlock">＋ Block</button><button id="addEvent">＋ Event</button></div></div><div id="blocks"></div></section></div><aside class="sidepanel"><section class="panel"><div class="panelhead"><h2>Daily quote</h2><button id="newQuote" aria-label="New quote">↻</button></div><div class="notequote" id="quote">Loading a verse from the Bhagavad Gita…</div><div class="tiny" id="quoteMeta" style="margin-top:7px">Bhagavad Gita · Fetching source attribution…</div><div class="tiny" id="quoteStatus" style="margin-top:5px" aria-live="polite"></div></section><section class="panel"><div class="panelhead"><div><h2>Block timer</h2><div class="hint">Current block or next block.</div></div></div><div class="timer"><div class="timerstate" id="timerState">YOUR DAY</div><div class="clock" id="clock">--:--</div><div class="timerdesc" id="clockDate"></div></div></section><section class="panel"><div class="panelhead"><h2>Reminder</h2><button id="collapseNotes">⌃</button></div><div id="notesWrap"><textarea id="notes" class="search" placeholder="Write a reminder…" aria-label="Daily reminder"></textarea></div></section></aside></div></section>
+<section class="hero sidebar-hero"><div class="stats"><div class="stat"><div class="num" id="nblocks">0</div><div class="lbl">Blocks planned</div></div><div class="stat"><div class="num" id="pct">0%</div><div class="lbl">Tasks completed</div></div><div class="stat"><div class="num" id="hours">0h</div><div class="lbl">Scheduled time</div></div><div class="stat"><div class="num" id="left">0</div><div class="lbl">Tasks remaining</div></div></div><div class="progress"><div id="bar"></div></div><div class="tiny" id="heroCaption"></div></section>
+<section id="todayView"><div class="layout"><div><section class="panel"><div class="panelhead"><div><h2>Today's schedule</h2><div class="hint" id="caption">Build your day in blocks.</div></div><div class="actions"><button id="hideDone">Hide completed</button><button id="addBreak">☕ Break</button><button class="primary" id="addBlock">＋ Block</button><button id="addEvent">＋ Event</button></div></div><div id="blocks"></div></section></div></div></section>
 <section id="weekView" class="hidden"><section class="panel"><div class="panelhead"><div><h2>Week at a glance</h2><div class="hint" id="weekLabel"></div></div><div class="actions"><button id="weekPrev">‹ Week</button><button id="weekNext">Week ›</button></div></div><div class="grid7 weekgrid" id="weekGrid"></div></section></section>
-<section id="monthView" class="hidden"><section class="panel"><div class="panelhead"><div><h2 id="monthTitle">Event calendar</h2><div class="hint">Events appear here. Study blocks and tasks stay in their own views.</div></div><div class="actions"><button id="monthPrev">‹ Month</button><button id="monthNext">Month ›</button></div></div><div class="grid7" id="monthGrid"></div></section></section>
+<section id="monthView" class="hidden"><section class="panel"><div class="panelhead"><div><h2 id="monthTitle">Event calendar</h2><div class="hint">Events appear here. Study blocks and tasks stay in their own views.</div></div><div class="actions"><button id="monthPrev">‹ Month</button><button id="monthNext">Month ›</button></div></div><di
+/* Fixed sidebar, always visible. Dashboard summary returns to its original position. */
+.app-sidebar{width:292px;flex:0 0 292px}
+.app-shell{grid-template-columns:292px minmax(0,1fr)}
+.app-sidebar .sidebar-content{display:flex!important}
+.app-sidebar .sidebar-nav{display:flex!important;flex-direction:column;align-items:stretch;gap:4px}
+.app-sidebar .sidebar-nav button{width:100%;height:auto;min-height:39px;padding:9px 11px;font-size:13px;text-align:left;justify-content:flex-start}
+.app-main .hero{margin:0 0 16px}
+.app-main .hero .stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+.app-main .hero .stat{min-width:0}
+.app-main .hero .num{font-size:25px}
+.app-sidebar .toolbar>#today,.app-sidebar .toolbar>#dataOpen{box-sizing:border-box;width:100%;height:44px;min-height:44px;max-height:44px;padding:8px 10px;display:flex;align-items:center;justify-content:center;line-height:1.2;white-space:nowrap}
+@media(max-width:1050px){.app-shell{grid-template-columns:260px minmax(0,1fr)}.app-sidebar{width:260px;flex-basis:260px}}
+@media(max-width:760px){
+ .app-shell{display:block}
+ .app-sidebar{position:relative;width:100%;height:auto;min-height:0;max-height:none;overflow:visible;padding:12px}
+ .app-sidebar .sidebar-content{display:flex!important;max-height:none;overflow:visible;padding-top:12px}
+ .app-sidebar .sidebar-nav{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+ .app-sidebar .sidebar-nav button{width:100%;min-height:40px;height:auto;padding:8px;font-size:12px}
+ .app-sidebar .toolbar{grid-template-columns:1fr 1fr}
+ .app-sidebar .toolbar .datebox{grid-column:1/-1}
+ .app-main{padding:14px 12px 0}
+ .app-main .hero .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}v class="grid7" id="monthGrid"></div></section></section>
 <section id="tasksView" class="hidden"><section class="panel"><div class="panelhead"><div><h2>All tasks</h2><div class="hint">One master task list. Assign tasks to blocks without duplicating them.</div></div><button class="primary" id="newTask">＋ Add task</button></div><div class="quickadd"><input id="quickTaskInput" placeholder="Add a task and press Enter…" autocomplete="off"><button class="primary" id="quickTaskAdd" type="button">＋</button></div><div class="actions"><button id="subjectViewToggle" type="button">Group by subject</button></div><div class="row"><div class="field"><label for="taskSearch">Search</label><input class="search" id="taskSearch" placeholder="Find a task…"></div><div class="field"><label for="taskFilter">Filter category / subject</label><select id="taskFilter"><option value="">All tasks</option></select></div></div><div id="allTasks"></div><div class="divider"></div><h2>Subject time this week</h2><div id="subjectTime" class="tiny" style="margin-top:8px"></div><div class="divider"></div><h2>Completion history</h2><div id="history" class="tiny" style="margin-top:8px"></div></section></section>
 <section id="learningView" class="hidden"><div class="layout"><div>
 <section class="panel"><div class="panelhead"><div><h2>Spaced repetition</h2><div class="hint">Log what you study. Each completed review schedules the next one.</div></div><button class="primary" id="addReview">＋ Add topic</button></div>
@@ -448,10 +447,7 @@ function appAlert(message,title='A quick note'){return openAppDialog({mode:'aler
 function appConfirm(message,title='Are you sure?',options={}){return openAppDialog({mode:'confirm',title,message,confirmText:options.confirmText||'Confirm',cancelText:'Cancel'})}
 function appPrompt(message,value='',title='A quick question',options={}){return openAppDialog({mode:'prompt',title,message,value,placeholder:options.placeholder||'',label:options.label||'Your answer',confirmText:options.confirmText||'Save'})}
 
-let db={days:{},tasks:{},events:[],reviews:[],goals:[],habits:[],profile:{},settings:{}},dayKey=iso(),view='today',hideDone=false,focus=false,weekOffset=0,monthOffset=0,groupSubjects=false;
-const GITA_COUNTS=[47,72,43,42,29,47,30,28,34,42,55,20,35,27,20,24,28,78];
-const GITA_API='https://vedicscriptures.github.io/bhagavad-gita/';
-const GITA_CACHE_KEY='planner-gita-last-verse-v1';
+let db={days:{},tasks:{},events:[],reviews:[],goals:[],habits:[],profile:{},settings:{}},dayKey=iso(),view='today',hideDone=false,weekOffset=0,monthOffset=0,groupSubjects=false;
 
 const SUPABASE_URL='https://pqcuariplmspcjkchyem.supabase.co';
 const SUPABASE_PUBLISHABLE_KEY='sb_publishable_rdJaFlT9r9WazDv1NoMGYA_TaQBlskZ';
@@ -543,7 +539,7 @@ function normalize(){db.days=db.days||{};db.tasks=db.tasks||{};db.events=db.even
 function tasksForDay(k){return [...new Set(allBlocks(k).flatMap(taskIds))].map(id=>db.tasks[id]).filter(Boolean)}
 function renderHeader(){let d=new Date(dayKey+'T12:00:00'),bs=allBlocks(dayKey),ts=tasksForDay(dayKey),done=ts.filter(t=>t.done).length,mins=bs.reduce((s,b)=>s+dur(b),0);$('date').value=dayKey;$('subtitle').textContent=d.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric',year:'numeric'});$('nblocks').textContent=bs.length;$('pct').textContent=(ts.length?Math.round(done/ts.length*100):0)+'%';$('hours').textContent=(mins/60).toFixed(mins%60?1:0)+'h';$('left').textContent=ts.length-done;$('bar').style.width=(ts.length?done/ts.length*100:0)+'%';$('heroCaption').textContent=done+' of '+ts.length+' scheduled tasks complete · '+allTasks().filter(t=>!t.done).length+' tasks open overall'}
 function el(tag,cls,text){let x=document.createElement(tag);if(cls)x.className=cls;if(text!==undefined)x.textContent=text;return x}
-function renderToday(){let bs=[...allBlocks(dayKey)].sort((a,b)=>(a.start||'').localeCompare(b.start||'')),events=db.events.filter(e=>e.date===dayKey).sort((a,b)=>((a.type==='exam'||a.type==='quiz')?0:1)-((b.type==='exam'||b.type==='quiz')?0:1)||(a.start||'').localeCompare(b.start||'')),ts=tasksForDay(dayKey),done=ts.filter(t=>t.done).length;$('caption').textContent=bs.length+' blocks · '+events.length+' events · '+done+' of '+ts.length+' tasks complete';$('blocks').replaceChildren();events.forEach(e=>{let card=el('article','eventcard'),head=el('div','blockhead'),info=el('div'),title=el('div','eventtitle',(e.type==='exam'?'▣  ':e.type==='quiz'?'◇  ':'◆  ')+e.name),meta=el('div','eventmeta');let when=e.start&&e.end?`${e.start} – ${e.end}`:e.start||e.end||'Scheduled event';meta.textContent=(e.type==='exam'?'Exam / test':e.type==='quiz'?'Quiz':'Event')+' · '+when+(e.subject?' · '+e.subject:'');info.append(title,meta);let tools=el('div','blocktools'),edit=el('button','','Edit');edit.onclick=()=>openEvent(e.id);let del=el('button','danger','×');del.onclick=async()=>{if(await appConfirm('Delete this event?','Delete event?',{confirmText:'Delete'})){db.events=db.events.filter(x=>x.id!==e.id);save();render()}};tools.append(edit,del);head.append(info,tools);card.append(head);if(e.details)card.append(el('div','tiny',e.details));$('blocks').append(card)});if(!bs.length&&!events.length)$('blocks').append(el('div','empty','No blocks or events yet. Add a block or create an event.'));let sorted=bs.filter(b=>b.start&&b.end);for(let i=0;i<sorted.length;i++)sorted[i]._overlap=i>0&&min(sorted[i].start)<min(sorted[i-1].end);bs.forEach(b=>{let items=taskIds(b).map(id=>db.tasks[id]).filter(Boolean);if(hideDone&&items.length&&items.every(t=>t.done))return;let card=el('article','block');card.style.setProperty('--c',b.color||'#70e3a5');let now=new Date(),nm=now.getHours()*60+now.getMinutes();if(dayKey===iso()&&b.start&&b.end&&nm>=min(b.start)&&nm<min(b.end))card.classList.add('live');let head=el('div','blockhead'),info=el('div'),title=el('div','blockname'),emoji=el('span','blockemoji',b.emoji||'📌'),name=el('span','',b.name);title.append(emoji,name);let time=el('div','blocktime',`${b.start} – ${b.end} · ${dur(b)} min${b._overlap?' · ⚠ overlaps another block':''}`);if(b._overlap)time.style.color='var(--amber)';info.append(title,time,el('span','tag',b.tag||'Block'));let tools=el('div','blocktools');[['Edit',()=>openBlock(b.id)],['Copy',()=>copyBlock(b)],['×',async()=>{if(await appConfirm('Delete this block? Tasks remain in All Tasks.','Delete block?',{confirmText:'Delete'})){day().blocks=day().blocks.filter(x=>x.id!==b.id);save();render()}}]].forEach(([label,fn])=>{let bt=el('button','',label);bt.onclick=fn;tools.append(bt)});head.append(info,tools);card.append(head);if(!isBreak(b.name,b.tag)){if(items.length){let prog=el('div','progress');prog.style.margin='0 12px 8px';let fill=el('div');fill.style.width=(items.filter(t=>t.done).length/items.length*100)+'%';prog.append(fill);card.append(prog)}let list=el('div','tasks');items.forEach(t=>{let row=el('label','task'+(t.done?' done':'')),cb=document.createElement('input');cb.type='checkbox';cb.checked=!!t.done;cb.onchange=()=>{if(cb.checked&&t.studyTopic&&t.reviewId){reviewTopic(t.reviewId,false);render();return}t.done=cb.checked;t.completedAt=t.done?new Date().toISOString():null;save();render()};let span=el('span','',t.text);span.style.flex='1';span.style.minWidth='0';let edit=el('button','task-menu','⋯');edit.type='button';edit.title='Edit task';edit.onclick=e=>{e.preventDefault();e.stopPropagation();openTask(t.id)};row.append(cb,span,edit);list.append(row)});if(!items.length)list.append(el('div','tiny','No tasks attached. Edit this block to attach tasks.'));card.append(list);}$('blocks').append(card)});$('hideDone').textContent=hideDone?'Show completed':'Hide completed';$('notes').value=day().notes||''}
+function renderToday(){let bs=[...allBlocks(dayKey)].sort((a,b)=>(a.start||'').localeCompare(b.start||'')),events=db.events.filter(e=>e.date===dayKey).sort((a,b)=>((a.type==='exam'||a.type==='quiz')?0:1)-((b.type==='exam'||b.type==='quiz')?0:1)||(a.start||'').localeCompare(b.start||'')),ts=tasksForDay(dayKey),done=ts.filter(t=>t.done).length;$('caption').textContent=bs.length+' blocks · '+events.length+' events · '+done+' of '+ts.length+' tasks complete';$('blocks').replaceChildren();events.forEach(e=>{let card=el('article','eventcard'),head=el('div','blockhead'),info=el('div'),title=el('div','eventtitle',(e.type==='exam'?'▣  ':e.type==='quiz'?'◇  ':'◆  ')+e.name),meta=el('div','eventmeta');let when=e.start&&e.end?`${e.start} – ${e.end}`:e.start||e.end||'Scheduled event';meta.textContent=(e.type==='exam'?'Exam / test':e.type==='quiz'?'Quiz':'Event')+' · '+when+(e.subject?' · '+e.subject:'');info.append(title,meta);let tools=el('div','blocktools'),edit=el('button','','Edit');edit.onclick=()=>openEvent(e.id);let del=el('button','danger','×');del.onclick=async()=>{if(await appConfirm('Delete this event?','Delete event?',{confirmText:'Delete'})){db.events=db.events.filter(x=>x.id!==e.id);save();render()}};tools.append(edit,del);head.append(info,tools);card.append(head);if(e.details)card.append(el('div','tiny',e.details));$('blocks').append(card)});if(!bs.length&&!events.length)$('blocks').append(el('div','empty','No blocks or events yet. Add a block or create an event.'));let sorted=bs.filter(b=>b.start&&b.end);for(let i=0;i<sorted.length;i++)sorted[i]._overlap=i>0&&min(sorted[i].start)<min(sorted[i-1].end);bs.forEach(b=>{let items=taskIds(b).map(id=>db.tasks[id]).filter(Boolean);if(hideDone&&items.length&&items.every(t=>t.done))return;let card=el('article','block');card.style.setProperty('--c',b.color||'#70e3a5');let now=new Date(),nm=now.getHours()*60+now.getMinutes();if(dayKey===iso()&&b.start&&b.end&&nm>=min(b.start)&&nm<min(b.end))card.classList.add('live');let head=el('div','blockhead'),info=el('div'),title=el('div','blockname'),emoji=el('span','blockemoji',b.emoji||'📌'),name=el('span','',b.name);title.append(emoji,name);let time=el('div','blocktime',`${b.start} – ${b.end} · ${dur(b)} min${b._overlap?' · ⚠ overlaps another block':''}`);if(b._overlap)time.style.color='var(--amber)';info.append(title,time,el('span','tag',b.tag||'Block'));let tools=el('div','blocktools');[['Edit',()=>openBlock(b.id)],['Copy',()=>copyBlock(b)],['×',async()=>{if(await appConfirm('Delete this block? Tasks remain in All Tasks.','Delete block?',{confirmText:'Delete'})){day().blocks=day().blocks.filter(x=>x.id!==b.id);save();render()}}]].forEach(([label,fn])=>{let bt=el('button','',label);bt.onclick=fn;tools.append(bt)});head.append(info,tools);card.append(head);if(!isBreak(b.name,b.tag)){if(items.length){let prog=el('div','progress');prog.style.margin='0 12px 8px';let fill=el('div');fill.style.width=(items.filter(t=>t.done).length/items.length*100)+'%';prog.append(fill);card.append(prog)}let list=el('div','tasks');items.forEach(t=>{let row=el('label','task'+(t.done?' done':'')),cb=document.createElement('input');cb.type='checkbox';cb.checked=!!t.done;cb.onchange=()=>{if(cb.checked&&t.studyTopic&&t.reviewId){reviewTopic(t.reviewId,false);render();return}t.done=cb.checked;t.completedAt=t.done?new Date().toISOString():null;save();render()};let span=el('span','',t.text);span.style.flex='1';span.style.minWidth='0';let edit=el('button','task-menu','⋯');edit.type='button';edit.title='Edit task';edit.onclick=e=>{e.preventDefault();e.stopPropagation();openTask(t.id)};row.append(cb,span,edit);list.append(row)});if(!items.length)list.append(el('div','tiny','No tasks attached. Edit this block to attach tasks.'));card.append(list);}$('blocks').append(card)});$('hideDone').textContent=hideDone?'Show completed':'Hide completed';}
 function renderTasks(){
  let list=allTasks(),filter=$('taskFilter').value,search=$('taskSearch').value.toLowerCase(),cats=[...new Set(list.flatMap(t=>[t.subject,t.category]).filter(Boolean))].sort(),old=filter;
  $('taskFilter').replaceChildren(new Option('All tasks',''));cats.forEach(c=>$('taskFilter').add(new Option(c,c)));$('taskFilter').value=cats.includes(old)?old:'';
@@ -593,8 +589,8 @@ $('eventType').onchange=syncEventFields;function syncEventFields(){let assessmen
 $('eventForm').onsubmit=async e=>{e.preventDefault();let id=$('eventId').value,old=db.events.find(x=>x.id===id),names=$('eventTopics').value.split('\n').map(x=>x.trim()).filter(Boolean),topics=names.map(name=>({name,mastery:old?.topics?.find(t=>(typeof t==='string'?t:t.name)===name)?.mastery??0})),obj={id:id||uid(),name:$('eventName').value.trim(),date:$('eventDate').value,start:$('eventStart').value,end:$('eventEnd').value,fullDay:false,type:$('eventType').value,subject:$('eventSubject').value.trim(),topics,category:$('eventCategory').value,details:$('eventDetails').value};if(obj.start&&obj.end&&obj.end<=obj.start)return await appAlert('Event end time must be later than start time.','Check the time range');if(id)Object.assign(old,obj);else db.events.push(obj);if(obj.type==='exam'||obj.type==='quiz')obj.topics.forEach(t=>addStudyTask(obj.subject||'Unspecified subject',t.name));save();$('eventDlg').close();render()};
 $('taskForm').onsubmit=e=>{e.preventDefault();let id=$('taskId').value||uid(),old=db.tasks[id]||{},subs=$('taskSubs').value.split('\n').map(x=>x.trim()).filter(Boolean).map(text=>({text,done:old.subtasks?.find(s=>s.text===text)?.done||false}));db.tasks[id]={...old,id,text:$('taskName').value.trim(),subject:$('taskSubject').value.trim(),category:$('taskCategory').value.trim(),due:$('taskDue').value,priority:$('taskPriority').value,subtasks:subs,notes:$('taskNotes').value,done:!!old.done,created:old.created||iso()};save();$('taskDlg').close();render()};
 $('quickTaskInput').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addQuickTask(e.target.value)}});$('quickTaskAdd').onclick=() =>addQuickTask($('quickTaskInput').value);$('blockName').addEventListener('input',syncBreakFields);$('blockTag').addEventListener('input',syncBreakFields);document.querySelectorAll('[data-emoji]').forEach(b=>b.onclick=()=>{$('blockEmoji').value=b.dataset.emoji});$('addBlock').onclick=()=>openBlock();$('addEvent').onclick=()=>openEvent();$('newTask').onclick=()=>openTask();$('addBreak').onclick=()=>{openBlock();let n=new Date(),s=Math.ceil((n.getHours()*60+n.getMinutes())/15)*15,fmt=x=>String(Math.floor(x/60)%24).padStart(2,'0')+':'+String(x%60).padStart(2,'0');$('blockName').value='Break';$('blockTag').value='Break';$('blockEmoji').value='☕';syncBreakFields();$('blockStart').value=fmt(s);$('blockEnd').value=fmt(s+15);$('blockColor').value='#8bd6a5'};
-$('hideDone').onclick=()=>{hideDone=!hideDone;renderToday()};$('focusToggle').onclick=()=>{focus=!focus;document.body.classList.toggle('focusmode',focus);$('focusToggle').classList.toggle('active',focus);$('focusToggle').setAttribute('aria-pressed',String(focus))};$('notes').oninput=e=>{day().notes=e.target.value;save()};$('date').onchange=e=>{dayKey=e.target.value||iso();render()};function shift(n){let d=new Date(dayKey+'T12:00:00');d.setDate(d.getDate()+n);dayKey=iso(d);render()}$('prev').onclick=()=>shift(-1);$('next').onclick=()=>shift(1);$('today').onclick=()=>{dayKey=iso();render();setView('today')};document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>setView(b.dataset.view));$('weekPrev').onclick=()=>{weekOffset--;renderWeek()};$('weekNext').onclick=()=>{weekOffset++;renderWeek()};$('monthPrev').onclick=()=>{monthOffset--;renderMonth()};$('monthNext').onclick=()=>{monthOffset++;renderMonth()};$('taskSearch').oninput=renderTasks;$('taskFilter').onchange=renderTasks;
-document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>$(b.dataset.close).close());$('collapseNotes').onclick=()=>{$('notesWrap').classList.toggle('hidden');$('collapseNotes').textContent=$('notesWrap').classList.contains('hidden')?'⌄':'⌃'};
+$('hideDone').onclick=()=>{hideDone=!hideDone;renderToday()};$('date').onchange=e=>{dayKey=e.target.value||iso();render()};function shift(n){let d=new Date(dayKey+'T12:00:00');d.setDate(d.getDate()+n);dayKey=iso(d);render()}$('prev').onclick=()=>shift(-1);$('next').onclick=()=>shift(1);$('today').onclick=()=>{dayKey=iso();render();setView('today')};document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>setView(b.dataset.view));$('weekPrev').onclick=()=>{weekOffset--;renderWeek()};$('weekNext').onclick=()=>{weekOffset++;renderWeek()};$('monthPrev').onclick=()=>{monthOffset--;renderMonth()};$('monthNext').onclick=()=>{monthOffset++;renderMonth()};$('taskSearch').oninput=renderTasks;$('taskFilter').onchange=renderTasks;
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>$(b.dataset.close).close());
 
 function makeTheme(h,light=false){if(light)return {bg:`hsl(${h} 35% 96%)`,panel:'#ffffff',panel2:`hsl(${h} 28% 92%)`,line:`hsl(${h} 20% 82%)`,text:'#20232b',muted:'#626b78',accent:`hsl(${h} 58% 42%)`,soft:`hsl(${h} 55% 30%)`,deep:`hsl(${h} 45% 89%)`,hero:`hsl(${h} 48% 89%)`,surface:`hsl(${h} 30% 97%)`,button:`hsl(${h} 42% 90%)`,buttonHover:`hsl(${h} 42% 84%)`};return {bg:`hsl(${h} 38% 9%)`,panel:`hsl(${h} 30% 15%)`,panel2:`hsl(${h} 32% 12%)`,line:`hsl(${h} 22% 29%)`,text:'#f3f5fb',muted:`hsl(${h} 12% 69%)`,accent:`hsl(${h} 78% 69%)`,soft:`hsl(${h} 72% 83%)`,deep:`hsl(${h} 34% 23%)`,hero:`hsl(${h} 38% 21%)`,surface:`hsl(${h} 30% 12%)`,button:`hsl(${h} 34% 23%)`,buttonHover:`hsl(${h} 36% 30%)`}}
 const THEMES={blue:makeTheme(220),'blue-light':makeTheme(220,true),'light-blue':makeTheme(196),'light-blue-light':makeTheme(196,true),green:makeTheme(145),'green-light':makeTheme(145,true),yellow:makeTheme(48),'yellow-light':makeTheme(48,true),orange:makeTheme(27),'orange-light':makeTheme(27,true),red:makeTheme(4),'red-light':makeTheme(4,true),'light-purple':makeTheme(276),'light-purple-light':makeTheme(276,true),'dark-purple':makeTheme(258),'dark-purple-light':makeTheme(258,true),pink:makeTheme(330),'pink-light':makeTheme(330,true),monochrome:{bg:'#111318',panel:'#202127',panel2:'#18191e',line:'#41434c',text:'#f3f3f3',muted:'#a8aab3',accent:'#d1d1d1',soft:'#eeeeee',deep:'#373941',hero:'#30323a',surface:'#191a20',button:'#373941',buttonHover:'#4b4e58'},clear:{bg:'#f4f5f7',panel:'#ffffffa8',panel2:'#ffffff80',line:'#8b929b70',text:'#20232b',muted:'#626b78',accent:'#526b91',soft:'#344c70',deep:'#ffffff75',hero:'#ffffff75',surface:'#ffffff70',button:'#ffffff80',buttonHover:'#ffffffc0'},forest:makeTheme(145),midnight:makeTheme(220),ocean:makeTheme(196),lavender:makeTheme(276),rose:makeTheme(330),sunset:makeTheme(27),amber:makeTheme(48),nord:makeTheme(205),light:makeTheme(145,true)};
@@ -676,11 +672,6 @@ $('dataOpen').onclick=()=>$('dataDlg').showModal();
 $('settingsOpen').onclick=openSettings;$('saveSettings').onclick=saveSettings;$('themeSelect').addEventListener('change',()=>{$('clearBackgroundField').classList.toggle('hidden',$('themeSelect').value!=='clear')});
 let lastHabitRenderDate=iso();setInterval(()=>{const nowDate=iso();if(nowDate!==lastHabitRenderDate){lastHabitRenderDate=nowDate;if(view==='growth')renderGrowth()}},30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&iso()!==lastHabitRenderDate){lastHabitRenderDate=iso();if(view==='growth')renderGrowth()}});
 
-const appSidebar=$('appSidebar'),sidebarToggle=$('sidebarToggle');
-if(window.matchMedia('(max-width:760px)').matches){sidebarToggle.textContent='☰';sidebarToggle.setAttribute('aria-expanded','false');sidebarToggle.setAttribute('aria-label','Open sidebar');sidebarToggle.title='Open sidebar'}
-sidebarToggle.onclick=()=>{if(focus){focus=false;document.body.classList.remove('focusmode');$('focusToggle').classList.remove('active');$('focusToggle').setAttribute('aria-pressed','false')}if(window.matchMedia('(max-width:760px)').matches){const open=appSidebar.classList.toggle('mobile-open');sidebarToggle.setAttribute('aria-expanded',String(open));sidebarToggle.setAttribute('aria-label',open?'Close sidebar':'Open sidebar');sidebarToggle.title=open?'Close sidebar':'Open sidebar';sidebarToggle.textContent=open?'⌃':'☰'}else{const collapsed=appSidebar.classList.toggle('collapsed');sidebarToggle.setAttribute('aria-expanded',String(!collapsed));sidebarToggle.setAttribute('aria-label',collapsed?'Expand sidebar':'Collapse sidebar');sidebarToggle.title=collapsed?'Expand sidebar':'Collapse sidebar';sidebarToggle.textContent=collapsed?'☰':'‹'}};
-window.addEventListener('resize',()=>{if(!window.matchMedia('(max-width:760px)').matches){appSidebar.classList.remove('mobile-open');sidebarToggle.setAttribute('aria-expanded',String(!appSidebar.classList.contains('collapsed')));sidebarToggle.textContent=appSidebar.classList.contains('collapsed')?'☰':'‹'}});
-
 const DEFAULT_COMMAND_SHORTCUT='Ctrl+K';
 let commandItems=[],commandIndex=0;
 function shortcutFromEvent(e){let parts=[];if(e.ctrlKey)parts.push('Ctrl');if(e.metaKey)parts.push('Cmd');if(e.altKey)parts.push('Alt');if(e.shiftKey)parts.push('Shift');let key=e.key;if(['Control','Meta','Alt','Shift'].includes(key))return '';if(key===' ')key='Space';else if(key.length===1)key=key.toUpperCase();else key=key[0].toUpperCase()+key.slice(1);parts.push(key);return parts.join('+')}
@@ -718,9 +709,6 @@ function deleteReviewTopic(id){let r=db.reviews.find(x=>x.id===id);if(!r)return;
 function reviewTopic(id,again=false){let r=db.reviews.find(x=>x.id===id);if(!r)return;let today=iso(),current=r.taskId?db.tasks[r.taskId]:null;if(current){current.done=true;current.completedAt=new Date().toISOString()}r.lastStudied=today;if(again){r.stage=0;r.nextDate=addDays(today,1)}else{let days=REVIEW_INTERVALS[Math.min(r.stage,REVIEW_INTERVALS.length-1)];r.nextDate=addDays(today,days);r.stage=Math.min(r.stage+1,REVIEW_INTERVALS.length-1)}r.history=r.history||[];r.history.push({date:today,again});r.taskId=createReviewTask(r,r.nextDate);save();renderLearning();renderTasks()}
 function renderLearning(){let search=$('reviewSearch').value.toLowerCase(),today=iso(),reviews=db.reviews.filter(r=>!search||(r.topic+' '+r.subject).toLowerCase().includes(search)).sort((a,b)=>a.subject.localeCompare(b.subject)||a.nextDate.localeCompare(b.nextDate));let masteryMap=new Map();db.events.filter(e=>e.type==='exam'||e.type==='quiz').forEach(e=>(e.topics||[]).forEach(raw=>{let t=typeof raw==='string'?{name:raw,mastery:0}:raw,subject=e.subject||'Unspecified subject',key=subject.toLowerCase()+'|'+t.name.toLowerCase();if(!masteryMap.has(key))masteryMap.set(key,{subject,name:t.name,mastery:t.mastery||0,events:[]});let item=masteryMap.get(key);item.mastery=Math.max(item.mastery,t.mastery||0);item.events.push({event:e,raw})}));let groups=new Map();function groupFor(subject){if(!groups.has(subject))groups.set(subject,[]);return groups.get(subject)}reviews.forEach(r=>{let key=r.subject.toLowerCase()+'|'+r.topic.toLowerCase(),m=masteryMap.get(key);groupFor(r.subject).push({kind:'review',review:r,mastery:m,key})});masteryMap.forEach((m,key)=>{if((!search||(m.subject+' '+m.name).toLowerCase().includes(search))&&!db.reviews.some(r=>r.subject.toLowerCase()===m.subject.toLowerCase()&&r.topic.toLowerCase()===m.name.toLowerCase()))groupFor(m.subject).push({kind:'mastery',mastery:m,key})});$('reviewList').replaceChildren();let subjects=[...groups.keys()].sort((a,b)=>a.localeCompare(b));if(!subjects.length)$('reviewList').append(el('div','empty','No topics yet. Add one here or create an exam / quiz event with topics.'));subjects.forEach(subject=>{let heading=el('div','subject-heading',subject);$('reviewList').append(heading);let items=groups.get(subject).sort((a,b)=>(a.kind==='review'?a.review.topic:a.mastery.name).localeCompare(b.kind==='review'?b.review.topic:b.mastery.name));items.forEach(item=>{let card=el('div','topic-card'),top=el('div','topic-top'),body=el('div'),name=item.kind==='review'?item.review.topic:item.mastery.name;body.append(el('div','tasktitle',name));if(item.kind==='review'){let r=item.review,desc=(r.stage===0?'Next review · ':`Stage ${r.stage} · `)+(r.lastStudied?'Last studied '+r.lastStudied:'Not reviewed yet');body.append(el('div','tiny',desc));body.append(el('div','pill'+(r.nextDate<=today?' high':''),r.nextDate<today?'Overdue · '+r.nextDate:r.nextDate===today?'Due today':'Next · '+r.nextDate));}else{let sources=item.mastery.events.map(x=>x.event.name+' · '+x.event.date).join(' / ');body.append(el('div','tiny','From assessment · '+sources));}top.append(body);let actions=el('div','topic-actions');if(item.kind==='review'){let r=item.review,again=el('button','','Again'),study=el('button','primary','Study ✓'),del=el('button','danger','×');again.title='Reset and review tomorrow';study.title='Complete review and schedule next interval';again.onclick=()=>reviewTopic(r.id,true);study.onclick=()=>reviewTopic(r.id,false);del.title='Remove from review schedule';del.onclick=async()=>{if(await appConfirm('Remove this topic and all of its associated review tasks?','Remove review topic?',{confirmText:'Remove'})){deleteReviewTopic(r.id);renderLearning();renderTasks();render()}};actions.append(again,study,del)}else{let add=el('button','primary','＋ Add to reviews');add.onclick=()=>{if(addReviewTopic(subject,item.mastery.name)){renderLearning()}else{add.textContent='Already added';add.disabled=true}};actions.append(add)}top.append(actions);card.append(top);let m=item.mastery;if(m){let chips=el('div','mastery-chips');[['0','—','Not assessed'],['1','1','Needs work'],['2','2','Developing'],['3','3','Proficient'],['4','4','Strong'],['5','5','Mastered']].forEach(([v,label,desc])=>{let b=el('button',Number(v)===Number(m.mastery)?'selected':'',label);b.type='button';b.title=desc;b.setAttribute('aria-label',desc);b.onclick=()=>{m.events.forEach(({event,raw})=>{let found=db.events.find(e=>e.id===event.id),t=found?.topics?.find(x=>(typeof x==='string'?x:x.name)===m.name);if(typeof t==='string'){let i=found.topics.indexOf(t);found.topics[i]={name:t,mastery:Number(v)}}else if(t)t.mastery=Number(v)});save();renderLearning()};chips.append(b)});card.append(chips);let legend=el('div','tiny','Mastery: — Not assessed · 1 Needs work · 2 Developing · 3 Proficient · 4 Strong · 5 Mastered');legend.style.marginTop='5px';card.append(legend)}$('reviewList').append(card)})});let due=db.reviews.filter(r=>r.nextDate<=today).length;$('reviewStats').replaceChildren(el('div','num',String(due)),el('div','lbl','Topics due or overdue today'),el('div','divider'),el('div','tiny',db.reviews.length+' topics in spaced repetition · '+masteryMap.size+' assessment topics · '+subjects.length+' subjects.'))}
 $('saveReview').onclick=async()=>{if(!addReviewTopic($('reviewSubject').value,$('reviewTopic').value))return await appAlert('Enter a subject and topic, and make sure it is not already in that subject queue.','Could not add topic');$('reviewTopic').value='';renderLearning();renderTasks()};$('reviewSearch').oninput=renderLearning;$('addReview').onclick=()=>$('reviewSubject').focus();
-async function loadGitaVerse(){const btn=$('newQuote');btn.disabled=true;$('quoteStatus').textContent='Fetching a verified verse from the Bhagavad Gita API…';try{let pick=Math.floor(Math.random()*GITA_COUNTS.reduce((a,b)=>a+b,0)),chapter=1;while(pick>=GITA_COUNTS[chapter-1]){pick-=GITA_COUNTS[chapter-1];chapter++}const verse=pick+1;const response=await fetch(`${GITA_API}${chapter}/${verse}/`,{cache:'no-store'});if(!response.ok)throw new Error(`API returned HTTP ${response.status}`);const data=await response.json();if(!data||!data.slok||!data._id)throw new Error('The API response did not contain the expected verse fields.');const translation=data.siva&&data.siva.et?data.siva.et:null;if(!translation)throw new Error('The API did not provide the expected English translation.');const item={id:data._id,chapter:data.chapter,verse:data.verse,slok:data.slok,transliteration:data.transliteration||'',translation,author:data.siva.author||'Swami Sivananda',fetchedAt:new Date().toISOString()};localStorage.setItem(GITA_CACHE_KEY,JSON.stringify(item));showGitaVerse(item,false)}catch(err){let cached=null;try{cached=JSON.parse(localStorage.getItem(GITA_CACHE_KEY)||'null')}catch(_){}if(cached&&cached.slok&&cached.translation){showGitaVerse(cached,true);$('quoteStatus').textContent='Could not reach the API. Showing your last successfully fetched verse.'}else{$('quote').textContent='The Gita verse could not be loaded. Check your connection and try again.';$('quoteMeta').textContent='No cached verse is available.';$('quoteStatus').textContent=String(err.message||err)}}finally{btn.disabled=false}}
-function showGitaVerse(v,offline){$('quote').replaceChildren();const sanskrit=el('div','',v.slok);sanskrit.style.whiteSpace='pre-line';sanskrit.style.color='#ffffff';sanskrit.style.fontStyle='italic';sanskrit.style.marginBottom='10px';const english=el('div','',`“${v.translation}”`);$('quote').append(sanskrit,english);$('quoteMeta').textContent=`Bhagavad Gita ${v.chapter}.${v.verse} · English translation: ${v.author}${offline?' · Offline cached':''}`;$('quoteStatus').textContent=offline?'Cached from a previous successful API request.':'Source: Vedic Scriptures Bhagavad Gita API.';}
-$('newQuote').onclick=loadGitaVerse;
 $('export').onclick=()=>{let blob=new Blob([JSON.stringify(db,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='tasks-planner-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};$('import').onclick=()=>$('file').click();$('file').onchange=async e=>{let f=e.target.files?.[0];if(!f)return;try{let x=JSON.parse(await f.text());if(!x||typeof x!=='object'||!x.days||typeof x.days!=='object')throw Error('Invalid backup');if(!await appConfirm('Import this backup and replace the current planner data? Export your current data first if you want to keep it.','Import backup?',{confirmText:'Import'}))return;db=x;normalize();save();render();await appAlert('Backup imported.','Import complete')}catch(err){await appAlert('Could not import this backup: '+err.message,'Import failed')}finally{e.target.value=''}};
-try{let x=JSON.parse(localStorage.getItem(KEY)||'null');if(x){db={...db,...x};normalize()}}catch(e){$('saveStatus').textContent='Could not read saved data. You can import a backup.'}applyAppearance();renderProfile();render();loadGitaVerse();setInterval(updateClock,1000);if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+try{let x=JSON.parse(localStorage.getItem(KEY)||'null');if(x){db={...db,...x};normalize()}}catch(e){$('saveStatus').textContent='Could not read saved data. You can import a backup.'}applyAppearance();renderProfile();render();setInterval(updateClock,1000);if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script></body></html>
