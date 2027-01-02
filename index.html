@@ -364,6 +364,50 @@ body.focusmode .app-sidebar .sidebar-nav button::before{content:attr(data-icon);
  .app-sidebar.mobile-open.collapsed .sidebar-nav{display:flex}
  body.focusmode .app-sidebar .sidebar-nav{display:none}
 }
+
+/* Keep the view shortcuts accessible in the icon-only sidebar.
+   They live inside .sidebar-content, so that wrapper must remain visible. */
+@media(min-width:761px){
+ .app-sidebar.collapsed .sidebar-content,
+ body.focusmode .app-sidebar .sidebar-content{
+  display:flex!important;
+  flex:0 0 auto;
+  flex-direction:column;
+  gap:0;
+  width:100%;
+  min-width:0;
+ }
+ .app-sidebar.collapsed .sidebar-content>*:not(.sidebar-nav),
+ body.focusmode .app-sidebar .sidebar-content>*:not(.sidebar-nav){
+  display:none!important;
+ }
+ .app-sidebar.collapsed .sidebar-content .sidebar-nav,
+ body.focusmode .app-sidebar .sidebar-content .sidebar-nav{
+  display:flex!important;
+  visibility:visible!important;
+  opacity:1!important;
+  pointer-events:auto!important;
+  position:relative;
+  z-index:2;
+ }
+ .app-sidebar.collapsed .sidebar-content .sidebar-nav button,
+ body.focusmode .app-sidebar .sidebar-content .sidebar-nav button{
+  display:flex!important;
+  visibility:visible!important;
+  opacity:1!important;
+  pointer-events:auto!important;
+ }
+}
+.app-sidebar .toolbar>button{
+ min-height:44px;
+ height:44px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ white-space:normal;
+ line-height:1.2;
+}
+
 </style>
 </head>
 <body>
