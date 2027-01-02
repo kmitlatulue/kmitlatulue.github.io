@@ -97,6 +97,72 @@ dialog::backdrop{background:#05070bb8;backdrop-filter:blur(5px)}
 .analytics-subject-top strong{font-variant-numeric:tabular-nums;white-space:nowrap}
 @media(max-width:760px){.analytics-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.analytics-head{align-items:flex-start;flex-direction:column}}
 @media(max-width:520px){.emoji-row{grid-template-columns:54px minmax(0,1fr)}.emoji-row>input{width:54px!important}.emoji-presets{grid-template-columns:repeat(6,minmax(0,1fr))}.analytics-bar-row{grid-template-columns:46px minmax(0,1fr) 18px}.stat-card{padding:13px}.stat-card strong{font-size:23px}}
+
+/* Timer surface and consistent control sizing. Timer behavior remains unchanged. */
+.sidepanel .timer{
+ background:#ffffff05;
+ border:1px solid var(--line);
+ border-radius:13px;
+ padding:16px 12px;
+}
+.tabs{
+ display:grid;
+ grid-template-columns:repeat(8,minmax(0,1fr));
+ align-items:stretch;
+ gap:6px;
+}
+.tabs button{
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ min-width:0;
+ min-height:42px;
+ height:42px;
+ padding:8px 7px!important;
+ margin:0;
+ border-radius:10px;
+ font-size:12px;
+ line-height:1.2;
+ white-space:nowrap;
+}
+#todayView .panelhead > .actions{
+ display:grid;
+ grid-template-columns:repeat(4,minmax(0,1fr));
+ gap:7px;
+ width:min(100%,520px);
+}
+#todayView .panelhead > .actions button{
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ width:100%;
+ min-width:0;
+ min-height:38px;
+ height:38px;
+ padding:8px 9px!important;
+ margin:0;
+ font-size:12px;
+ line-height:1.2;
+ white-space:nowrap;
+}
+.panelhead .actions button{
+ min-height:36px;
+ padding:8px 12px;
+ font-size:12px;
+ line-height:1.2;
+}
+@media(max-width:900px){
+ .tabs{grid-template-columns:repeat(4,minmax(0,1fr))}
+ #todayView .panelhead{align-items:flex-start;flex-direction:column}
+ #todayView .panelhead>.actions{width:100%;max-width:none}
+}
+@media(max-width:520px){
+ .tabs{grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;padding:6px}
+ .tabs button{height:40px;min-height:40px;padding:7px 4px!important;font-size:11px}
+ #todayView .panelhead>.actions{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #todayView .panelhead>.actions button{height:40px;min-height:40px}
+ .panelhead .actions button{min-height:38px}
+}
 </style>
 </head>
 <body>
