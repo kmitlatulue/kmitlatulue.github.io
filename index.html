@@ -531,12 +531,6 @@ function setWorkspaceMode(mode){
  if(mode==='all'||mode==='current')selectedBlockId=null;
  applyWorkspaceMode();
 }
-function currentWorkspaceBlock(){
- const now=new Date(),n=now.getHours()*60+now.getMinutes();
- const list=allBlocks(dayKey).filter(b=>b.start&&b.end&&/^\\d{2}:\\d{2}$/.test(b.start)&&/^\\d{2}:\\d{2}$/.test(b.end)&&min(b.end)>min(b.start)).slice().sort((a,b)=>min(a.start)-min(b.start));
- if(dayKey!==iso())return list[0]||null;
- return list.find(b=>n>=min(b.start)&&n<min(b.end))||list.find(b=>min(b.start)>n)||null;
-}
 function applyWorkspaceMode(){
  const host=$('blocks');if(!host)return;
  renderWorkspaceModeControls();
