@@ -308,7 +308,7 @@ html,body{min-height:100%;overflow-x:hidden}
 .workspace-modes button.active{background:var(--deep);color:var(--text);box-shadow:0 1px 3px #0002}
 .workspace-selection{margin-left:auto;padding:5px 8px;color:var(--muted);font-size:10px;text-align:right}.workspace-empty{padding:28px 14px;text-align:center;color:var(--muted);font-size:12px;border:1px dashed var(--line);border-radius:12px}
 .calendar-day-count{font-size:11px;color:var(--muted);white-space:nowrap}
-.daycal-scroll{height:min(72vh,760px);min-height:430px;overflow:auto;overscroll-behavior:contain;border:1px solid var(--line);border-radius:12px;background:var(--panel2)}
+.daycal-scroll{height:min(82vh,900px);min-height:500px;overflow:auto;overscroll-behavior:contain;border:1px solid var(--line);border-radius:12px;background:var(--panel2)}
 .daycal-inner{position:relative;min-height:1440px;height:1440px;background:repeating-linear-gradient(to bottom,transparent 0,transparent 59px,var(--line) 60px)}
 .daycal-hour{position:absolute;left:0;right:0;height:60px;border-top:1px solid var(--line);pointer-events:none}
 .daycal-hour span{position:absolute;top:-9px;left:7px;width:40px;padding-right:5px;text-align:right;background:var(--panel2);color:var(--muted);font-size:9px;font-variant-numeric:tabular-nums}
@@ -323,8 +323,8 @@ html,body{min-height:100%;overflow-x:hidden}
 .daycal-unscheduled-title{font-size:10px;color:var(--muted);font-weight:700}
 .daycal-unscheduled button{padding:7px 8px;text-align:left;font-size:11px}
 .block.workspace-selected{outline:2px solid var(--accent);outline-offset:2px}
-@media(max-width:640px){.today-workspace{display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important}.today-workspace>.workspace-center,.today-workspace>.day-calendar-panel{width:100%;max-width:none;min-width:0;flex:0 0 auto}.today-workspace>.workspace-center{order:1}.today-workspace>.day-calendar-panel{order:2}.daycal-scroll{height:540px;max-height:65vh}.workspace-heading>.actions{width:100%;max-width:none}}
-@media(max-width:520px){.workspace-modes button{font-size:10px;padding:7px 3px}.workspace-heading>.actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.workspace-heading>.actions button{width:100%;min-width:0}.daycal-scroll{height:480px;min-height:380px}}
+@media(max-width:640px){.today-workspace{display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important}.today-workspace>.workspace-center,.today-workspace>.day-calendar-panel{width:100%;max-width:none;min-width:0;flex:0 0 auto}.today-workspace>.workspace-center{order:1}.today-workspace>.day-calendar-panel{order:2}.daycal-scroll{height:620px;max-height:78vh}.workspace-heading>.actions{width:100%;max-width:none}}
+@media(max-width:520px){.workspace-modes button{font-size:10px;padding:7px 3px}.workspace-heading>.actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.workspace-heading>.actions button{width:100%;min-width:0}.daycal-scroll{height:540px;min-height:420px}}
 @media(max-width:1050px){
  .app-shell{grid-template-columns:260px minmax(0,1fr)}
  .app-sidebar{width:260px}
