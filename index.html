@@ -303,10 +303,12 @@ html,body{min-height:100%;overflow-x:hidden}
 .workspace-panel,.day-calendar-panel{min-width:0;margin:0}
 .workspace-heading{align-items:flex-start}
 .workspace-heading>.actions{width:min(100%,440px)}
-.workspace-modes{display:flex;align-items:center;flex-wrap:wrap;gap:6px;padding:5px;margin:0 0 13px;background:var(--panel2);border:1px solid var(--line);border-radius:12px}
-.workspace-modes button{min-width:0;min-height:34px;padding:7px 10px;border:0;border-radius:8px;background:transparent;color:var(--muted);font-size:11px;line-height:1.2;white-space:normal}
-.workspace-modes button.active{background:var(--deep);color:var(--text);box-shadow:0 1px 3px #0002}
-.workspace-selection{margin-left:auto;padding:5px 8px;color:var(--muted);font-size:10px;text-align:right}.workspace-empty{padding:28px 14px;text-align:center;color:var(--muted);font-size:12px;border:1px dashed var(--line);border-radius:12px}
+.workspace-modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:5px;margin:0 0 13px;background:var(--panel2);border:1px solid var(--line);border-radius:12px}
+.workspace-modes button{display:flex;align-items:center;justify-content:center;min-width:0;min-height:38px;padding:8px 6px;border:1px solid transparent;border-radius:8px;background:transparent;color:var(--muted);font-size:11px;font-weight:600;line-height:1.2;white-space:normal;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.workspace-modes button:hover{background:var(--buttonHover);color:var(--text)}
+.workspace-modes button.active{background:var(--deep);border-color:var(--accent);color:var(--text);box-shadow:0 1px 3px #0002}
+.workspace-modes button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.workspace-selection{grid-column:1/-1;padding:3px 6px 1px;color:var(--muted);font-size:10px;text-align:center}.workspace-empty{padding:28px 14px;text-align:center;color:var(--muted);font-size:12px;border:1px dashed var(--line);border-radius:12px}
 .calendar-day-count{font-size:11px;color:var(--muted);white-space:nowrap}
 .daycal-scroll{height:min(82vh,900px);min-height:500px;overflow:auto;overscroll-behavior:contain;border:1px solid var(--line);border-radius:12px;background:var(--panel2)}
 .daycal-inner{position:relative;min-height:1440px;height:1440px;background:repeating-linear-gradient(to bottom,transparent 0,transparent 59px,var(--line) 60px)}
@@ -360,7 +362,7 @@ html,body{min-height:100%;overflow-x:hidden}
 <main>
 
 
-<section id="todayView"><div class="today-workspace"><div class="workspace-center"><section class="hero sidebar-hero"><div class="stats"><div class="stat"><div class="num" id="nblocks">0</div><div class="lbl">Blocks planned</div></div><div class="stat"><div class="num" id="pct">0%</div><div class="lbl">Tasks completed</div></div><div class="stat"><div class="num" id="hours">0h</div><div class="lbl">Scheduled time</div></div><div class="stat"><div class="num" id="left">0</div><div class="lbl">Tasks remaining</div></div></div><div class="progress"><div id="bar"></div></div><div class="tiny" id="heroCaption"></div></section><section class="panel workspace-panel"><div class="panelhead workspace-heading"><div><h2>Workspace</h2><div class="hint" id="caption">All scheduled blocks for the selected day.</div></div><div class="actions"><button id="hideDone">Hide completed</button><button id="addBreak">☕ Break</button><button class="primary" id="addBlock">＋ Block</button><button id="addEvent">＋ Event</button></div></div><div class="workspace-modes" role="group" aria-label="Workspace display mode"><button type="button" data-workspace-mode="all" class="active">All blocks</button><button type="button" data-workspace-mode="selected">Calendar selection</button><button type="button" data-workspace-mode="current">Follow current time</button><span class="workspace-selection" id="workspaceSelection">Click any block in the calendar to focus it here</span></div><div id="blocks"></div></section></div><aside class="panel day-calendar-panel"><div class="panelhead"><div><h2>Day calendar</h2><div class="hint" id="dayCalendarLabel">All scheduled blocks</div></div><span class="calendar-day-count" id="calendarBlockCount"></span></div><div id="dayCalendar" class="daycal-scroll" aria-label="Daily calendar showing scheduled blocks"></div></aside></div></section>
+<section id="todayView"><div class="today-workspace"><div class="workspace-center"><section class="hero sidebar-hero"><div class="stats"><div class="stat"><div class="num" id="nblocks">0</div><div class="lbl">Blocks planned</div></div><div class="stat"><div class="num" id="pct">0%</div><div class="lbl">Tasks completed</div></div><div class="stat"><div class="num" id="hours">0h</div><div class="lbl">Scheduled time</div></div><div class="stat"><div class="num" id="left">0</div><div class="lbl">Tasks remaining</div></div></div><div class="progress"><div id="bar"></div></div><div class="tiny" id="heroCaption"></div></section><section class="panel workspace-panel"><div class="panelhead workspace-heading"><div><h2>Workspace</h2><div class="hint" id="caption">All scheduled blocks for the selected day.</div></div><div class="actions"><button id="hideDone">Hide completed</button><button id="addBreak">☕ Break</button><button class="primary" id="addBlock">＋ Block</button><button id="addEvent">＋ Event</button></div></div><div class="workspace-modes" id="workspaceModeControls" role="group" aria-label="Workspace display mode"></div><div id="blocks"></div></section></div><aside class="panel day-calendar-panel"><div class="panelhead"><div><h2>Day calendar</h2><div class="hint" id="dayCalendarLabel">All scheduled blocks</div></div><span class="calendar-day-count" id="calendarBlockCount"></span></div><div id="dayCalendar" class="daycal-scroll" aria-label="Daily calendar showing scheduled blocks"></div></aside></div></section>
 <section id="weekView" class="hidden"><section class="panel"><div class="panelhead"><div><h2>Week at a glance</h2><div class="hint" id="weekLabel"></div></div><div class="actions"><button id="weekPrev">‹ Week</button><button id="weekNext">Week ›</button></div></div><div class="grid7 weekgrid" id="weekGrid"></div></section></section>
 <section id="monthView" class="hidden"><section class="panel"><div class="panelhead"><div><h2 id="monthTitle">Event calendar</h2><div class="hint">Events appear here. Study blocks and tasks stay in their own views.</div></div><div class="actions"><button id="monthPrev">‹ Month</button><button id="monthNext">Month ›</button></div></div><di
 /* Fixed sidebar, always visible. Dashboard summary returns to its original position. */
@@ -507,19 +509,53 @@ function currentWorkspaceBlock(){
  if(dayKey!==iso())return list[0]||null;
  return list.find(b=>n>=min(b.start)&&n<min(b.end))||list.find(b=>min(b.start)>n)||null;
 }
+function renderWorkspaceModeControls(){
+ const host=$('workspaceModeControls');if(!host)return;
+ host.replaceChildren();
+ const modes=[['all','All blocks'],['selected','Calendar selection'],['current','Follow current time']];
+ modes.forEach(([mode,label])=>{
+  const button=el('button','',label);button.type='button';button.dataset.workspaceMode=mode;
+  const active=workspaceMode===mode;button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active));
+  button.addEventListener('click',()=>setWorkspaceMode(mode));host.append(button);
+ });
+ const hint=el('div','workspace-selection');
+ hint.id='workspaceSelection';
+ host.append(hint);
+}
+function setWorkspaceMode(mode){
+ if(!['all','selected','current'].includes(mode))return;
+ workspaceMode=mode;
+ if(mode==='all'||mode==='current')selectedBlockId=null;
+ applyWorkspaceMode();
+}
+function currentWorkspaceBlock(){
+ const now=new Date(),n=now.getHours()*60+now.getMinutes();
+ const list=allBlocks(dayKey).filter(b=>b.start&&b.end&&/^\\d{2}:\\d{2}$/.test(b.start)&&/^\\d{2}:\\d{2}$/.test(b.end)&&min(b.end)>min(b.start)).slice().sort((a,b)=>min(a.start)-min(b.start));
+ if(dayKey!==iso())return list[0]||null;
+ return list.find(b=>n>=min(b.start)&&n<min(b.end))||list.find(b=>min(b.start)>n)||null;
+}
 function applyWorkspaceMode(){
  const host=$('blocks');if(!host)return;
- document.querySelectorAll('[data-workspace-mode]').forEach(b=>{const active=b.dataset.workspaceMode===workspaceMode;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active))});
+ renderWorkspaceModeControls();
  const cards=[...host.querySelectorAll('[data-block-id]')],events=[...host.querySelectorAll('.eventcard')];
- let target=workspaceMode==='selected'?cards.find(c=>c.dataset.blockId===selectedBlockId):workspaceMode==='current'?cards.find(c=>c.dataset.blockId===currentWorkspaceBlock()?.id):null;
- cards.forEach(c=>{const show=workspaceMode==='all'||c===target;c.classList.toggle('hidden',!show);c.classList.toggle('workspace-selected',workspaceMode!=='all'&&c===target)});
- events.forEach(c=>c.classList.toggle('hidden',workspaceMode!=='all'));
+ const target=workspaceMode==='selected'?cards.find(c=>c.dataset.blockId===selectedBlockId):workspaceMode==='current'?cards.find(c=>c.dataset.blockId===currentWorkspaceBlock()?.id):null;
+ cards.forEach(card=>{
+  const show=workspaceMode==='all'||card===target;
+  card.classList.toggle('hidden',!show);
+  card.classList.toggle('workspace-selected',workspaceMode!=='all'&&card===target);
+ });
+ events.forEach(card=>card.classList.toggle('hidden',workspaceMode!=='all'));
  const status=$('workspaceSelection');
- if(status)status.textContent=workspaceMode==='selected'?(target?'Showing calendar selection: '+(target.querySelector('.blocktitle')?.textContent||'Selected block'):'Click a block in the calendar to focus it here'):workspaceMode==='current'?'Following the current time':'Click a calendar block to focus it here';
- let empty=host.querySelector('.workspace-empty');if(!empty){empty=el('div','workspace-empty');empty.dataset.workspaceEmpty='true';host.append(empty)}
+ if(status){
+  if(workspaceMode==='all')status.textContent='Showing every block and event';
+  else if(workspaceMode==='current')status.textContent=target?'Following: '+(target.querySelector('.blockname')?.textContent||'Current block'):'No current or upcoming timed block';
+  else status.textContent=target?'Selected: '+(target.querySelector('.blockname')?.textContent||'Calendar block'):'Choose a block on the day calendar';
+ }
+ let empty=host.querySelector('.workspace-empty');
+ if(!empty){empty=el('div','workspace-empty');empty.dataset.workspaceEmpty='true';host.append(empty)}
  const noItems=workspaceMode!=='all'&&!target;
  empty.classList.toggle('hidden',!noItems);
- empty.textContent=workspaceMode==='selected'?'This block is no longer in today’s schedule.':'No current or upcoming block for this day.';
+ empty.textContent=workspaceMode==='selected'?'Select a scheduled block in the day calendar to show it here.':'There is no current or upcoming timed block on this date.';
 }
 function renderDayCalendar(){
  const host=$('dayCalendar');if(!host)return;host.replaceChildren();
@@ -534,7 +570,7 @@ function renderDayCalendar(){
   const btn=el('button','daycal-item'+(kind==='event'?' event':''));btn.type='button';const height=Math.max(22,to-from);btn.style.top=from+'px';btn.style.height=height+'px';btn.style.setProperty('--item-color',color||'var(--accent)');btn.append(el('strong','',name));if(height>=42)btn.append(el('span','',sub||start));btn.title=name+' · '+(sub||start);btn.onclick=click;lane.append(btn);return true;
  };
  const unscheduled=el('div','daycal-unscheduled'),unscheduledTitle=el('div','daycal-unscheduled-title','Without a start time');unscheduled.append(unscheduledTitle);
- blocks.forEach(b=>{const ok=place(b,b.start,b.end,(b.emoji||'📌')+' '+b.name,(b.start&&b.end?b.start+' – '+b.end:'')+' · '+(b.tag||'Block'),b.color,'block',ev=>{selectedBlockId=b.id;workspaceMode='selected';applyWorkspaceMode();host.querySelectorAll('.daycal-item').forEach(x=>x.classList.remove('calendar-picked'));ev.currentTarget.classList.add('calendar-picked')});if(!ok){let bt=el('button','',(b.emoji||'📌')+' '+b.name);bt.onclick=()=>{selectedBlockId=b.id;workspaceMode='selected';applyWorkspaceMode()};unscheduled.append(bt)}});
+ blocks.forEach(b=>{const ok=place(b,b.start,b.end,(b.emoji||'📌')+' '+b.name,(b.start&&b.end?b.start+' – '+b.end:'')+' · '+(b.tag||'Block'),b.color,'block',ev=>{selectedBlockId=b.id;setWorkspaceMode('selected');host.querySelectorAll('.daycal-item').forEach(x=>x.classList.remove('calendar-picked'));ev.currentTarget.classList.add('calendar-picked')});if(!ok){let bt=el('button','',(b.emoji||'📌')+' '+b.name);bt.onclick=()=>{selectedBlockId=b.id;setWorkspaceMode('selected')};unscheduled.append(bt)}});
  events.forEach(e=>{if(e.start)place(e,e.start,e.end,'◆ '+e.name,(e.start&&e.end?e.start+' – '+e.end:'Event')+' · '+(e.subject||e.category||'Event'),'var(--amber)','event',()=>openEvent(e.id))});
  if(unscheduled.children.length>1)host.append(unscheduled);
  host.append(scroll);
@@ -589,7 +625,7 @@ $('eventType').onchange=syncEventFields;function syncEventFields(){let assessmen
 $('eventForm').onsubmit=async e=>{e.preventDefault();let id=$('eventId').value,old=db.events.find(x=>x.id===id),names=$('eventTopics').value.split('\n').map(x=>x.trim()).filter(Boolean),topics=names.map(name=>({name,mastery:old?.topics?.find(t=>(typeof t==='string'?t:t.name)===name)?.mastery??0})),obj={id:id||uid(),name:$('eventName').value.trim(),date:$('eventDate').value,start:$('eventStart').value,end:$('eventEnd').value,fullDay:false,type:$('eventType').value,subject:$('eventSubject').value.trim(),topics,category:$('eventCategory').value,details:$('eventDetails').value};if(obj.start&&obj.end&&obj.end<=obj.start)return await appAlert('Event end time must be later than start time.','Check the time range');if(id)Object.assign(old,obj);else db.events.push(obj);if(obj.type==='exam'||obj.type==='quiz')obj.topics.forEach(t=>addStudyTask(obj.subject||'Unspecified subject',t.name));save();$('eventDlg').close();render()};
 $('taskForm').onsubmit=e=>{e.preventDefault();let id=$('taskId').value||uid(),old=db.tasks[id]||{},subs=$('taskSubs').value.split('\n').map(x=>x.trim()).filter(Boolean).map(text=>({text,done:old.subtasks?.find(s=>s.text===text)?.done||false}));db.tasks[id]={...old,id,text:$('taskName').value.trim(),subject:$('taskSubject').value.trim(),category:$('taskCategory').value.trim(),due:$('taskDue').value,priority:$('taskPriority').value,subtasks:subs,notes:$('taskNotes').value,done:!!old.done,created:old.created||iso()};save();$('taskDlg').close();render()};
 $('quickTaskInput').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addQuickTask(e.target.value)}});$('quickTaskAdd').onclick=() =>addQuickTask($('quickTaskInput').value);$('blockName').addEventListener('input',syncBreakFields);$('blockTag').addEventListener('input',syncBreakFields);document.querySelectorAll('[data-emoji]').forEach(b=>b.onclick=()=>{$('blockEmoji').value=b.dataset.emoji});$('addBlock').onclick=()=>openBlock();$('addEvent').onclick=()=>openEvent();$('newTask').onclick=()=>openTask();$('addBreak').onclick=()=>{openBlock();let n=new Date(),s=Math.ceil((n.getHours()*60+n.getMinutes())/15)*15,fmt=x=>String(Math.floor(x/60)%24).padStart(2,'0')+':'+String(x%60).padStart(2,'0');$('blockName').value='Break';$('blockTag').value='Break';$('blockEmoji').value='☕';syncBreakFields();$('blockStart').value=fmt(s);$('blockEnd').value=fmt(s+15);$('blockColor').value='#8bd6a5'};
-$('hideDone').onclick=()=>{hideDone=!hideDone;renderToday()};$('date').onchange=e=>{dayKey=e.target.value||iso();render()};function shift(n){let d=new Date(dayKey+'T12:00:00');d.setDate(d.getDate()+n);dayKey=iso(d);render()}$('prev').onclick=()=>shift(-1);$('next').onclick=()=>shift(1);$('today').onclick=()=>{dayKey=iso();render();setView('today')};document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>setView(b.dataset.view));document.querySelectorAll('[data-workspace-mode]').forEach(b=>b.onclick=()=>{const next=b.dataset.workspaceMode;workspaceMode=next;if(next==='all')selectedBlockId=null;applyWorkspaceMode()});$('weekPrev').onclick=()=>{weekOffset--;renderWeek()};$('weekNext').onclick=()=>{weekOffset++;renderWeek()};$('monthPrev').onclick=()=>{monthOffset--;renderMonth()};$('monthNext').onclick=()=>{monthOffset++;renderMonth()};$('taskSearch').oninput=renderTasks;$('taskFilter').onchange=renderTasks;
+$('hideDone').onclick=()=>{hideDone=!hideDone;renderToday()};$('date').onchange=e=>{dayKey=e.target.value||iso();render()};function shift(n){let d=new Date(dayKey+'T12:00:00');d.setDate(d.getDate()+n);dayKey=iso(d);render()}$('prev').onclick=()=>shift(-1);$('next').onclick=()=>shift(1);$('today').onclick=()=>{dayKey=iso();render();setView('today')};document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>setView(b.dataset.view));$('weekPrev').onclick=()=>{weekOffset--;renderWeek()};$('weekNext').onclick=()=>{weekOffset++;renderWeek()};$('monthPrev').onclick=()=>{monthOffset--;renderMonth()};$('monthNext').onclick=()=>{monthOffset++;renderMonth()};$('taskSearch').oninput=renderTasks;$('taskFilter').onchange=renderTasks;
 document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>$(b.dataset.close).close());
 
 function makeTheme(h,light=false){if(light)return {bg:`hsl(${h} 35% 96%)`,panel:'#ffffff',panel2:`hsl(${h} 28% 92%)`,line:`hsl(${h} 20% 82%)`,text:'#20232b',muted:'#626b78',accent:`hsl(${h} 58% 42%)`,soft:`hsl(${h} 55% 30%)`,deep:`hsl(${h} 45% 89%)`,hero:`hsl(${h} 48% 89%)`,surface:`hsl(${h} 30% 97%)`,button:`hsl(${h} 42% 90%)`,buttonHover:`hsl(${h} 42% 84%)`};return {bg:`hsl(${h} 38% 9%)`,panel:`hsl(${h} 30% 15%)`,panel2:`hsl(${h} 32% 12%)`,line:`hsl(${h} 22% 29%)`,text:'#f3f5fb',muted:`hsl(${h} 12% 69%)`,accent:`hsl(${h} 78% 69%)`,soft:`hsl(${h} 72% 83%)`,deep:`hsl(${h} 34% 23%)`,hero:`hsl(${h} 38% 21%)`,surface:`hsl(${h} 30% 12%)`,button:`hsl(${h} 34% 23%)`,buttonHover:`hsl(${h} 36% 30%)`}}
