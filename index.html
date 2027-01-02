@@ -163,6 +163,41 @@ dialog::backdrop{background:#05070bb8;backdrop-filter:blur(5px)}
  #todayView .panelhead>.actions button{height:40px;min-height:40px}
  .panelhead .actions button{min-height:38px}
 }
+
+/* Date navigation: compact, theme-aware control */
+.header-bottom .datebox{
+ display:flex;align-items:center;gap:3px;padding:4px;
+ min-height:44px;border:1px solid var(--line);border-radius:13px;
+ background:var(--panel2);box-shadow:inset 0 1px 0 #ffffff08;
+}
+.header-bottom .datebox>button{
+ display:grid;place-items:center;flex:0 0 32px;width:32px;height:32px;min-height:32px;
+ padding:0;border:0;border-radius:9px;background:transparent;color:var(--muted);
+ font-size:21px;font-weight:500;line-height:1;transform:none;
+}
+.header-bottom .datebox>button:hover{
+ background:var(--deep);border:0;color:var(--text);transform:none;
+}
+.header-bottom .datebox>input[type="date"]{
+ display:block;width:148px;max-width:148px;height:34px;min-width:0;
+ margin:0;padding:0 5px;border:0;border-radius:8px;outline:none;
+ background:transparent;color:var(--text);color-scheme:normal;
+ font:600 12px/1.2 inherit;font-variant-numeric:tabular-nums;
+}
+.header-bottom .datebox>input[type="date"]:focus-visible{
+ outline:2px solid var(--accent);outline-offset:1px;
+}
+.header-bottom .datebox>input[type="date"]::-webkit-calendar-picker-indicator{
+ opacity:.72;cursor:pointer;margin:0 2px 0 5px;
+}
+.header-bottom .datebox>input[type="date"]::-webkit-datetime-edit{
+ padding:0 1px;
+}
+@media(max-width:700px){
+ .header-bottom .datebox{min-height:42px}
+ .header-bottom .datebox>input[type="date"]{width:145px;max-width:145px}
+}
+
 .focusmode .sidepanel{display:none}.focusmode .layout{grid-template-columns:1fr}.focusmode header .toolbar>*:not(#today){display:none}
 </style>
 </head>
