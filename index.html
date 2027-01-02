@@ -282,7 +282,8 @@ function renderGrowth(){
  $('growthSummary').textContent=db.goals.length+' goals · '+db.habits.length+' habits · '+total+' habit check-ins in the last seven days.';
 }
 $('settingsOpen').onclick=openSettings;$('saveSettings').onclick=saveSettings;$('themeSelect').addEventListener('change',()=>{$('clearBackgroundField').classList.toggle('hidden',$('themeSelect').value!=='clear')});
-let lastHabitRenderDate=iso();setInterval(()=>{const nowDate=iso();if(nowDate!==lastHabitRenderDate){lastHabitRenderDate=nowDate;if(view==='growth')renderGrowth()}},30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&iso()!==lastHabitRenderDate){lastHabitRenderDate=iso();if(view==='growth')renderGrowth()}});\nconst DEFAULT_COMMAND_SHORTCUT='Ctrl+K';
+let lastHabitRenderDate=iso();setInterval(()=>{const nowDate=iso();if(nowDate!==lastHabitRenderDate){lastHabitRenderDate=nowDate;if(view==='growth')renderGrowth()}},30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&iso()!==lastHabitRenderDate){lastHabitRenderDate=iso();if(view==='growth')renderGrowth()}});
+const DEFAULT_COMMAND_SHORTCUT='Ctrl+K';
 let commandItems=[],commandIndex=0;
 function shortcutFromEvent(e){let parts=[];if(e.ctrlKey)parts.push('Ctrl');if(e.metaKey)parts.push('Cmd');if(e.altKey)parts.push('Alt');if(e.shiftKey)parts.push('Shift');let key=e.key;if(['Control','Meta','Alt','Shift'].includes(key))return '';if(key===' ')key='Space';else if(key.length===1)key=key.toUpperCase();else key=key[0].toUpperCase()+key.slice(1);parts.push(key);return parts.join('+')}
 function openCommandPalette(){const dlg=$('commandDlg');if(dlg.open)return;$('commandSearch').value='';$('commandShortcutHint').textContent=(db.settings?.commandShortcut||DEFAULT_COMMAND_SHORTCUT);renderCommandResults();dlg.showModal();requestAnimationFrame(()=>$('commandSearch').focus())}
