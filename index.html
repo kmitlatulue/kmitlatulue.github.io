@@ -199,6 +199,72 @@ dialog::backdrop{background:#05070bb8;backdrop-filter:blur(5px)}
 }
 
 .focusmode .sidepanel{display:none}.focusmode .layout{grid-template-columns:1fr}.focusmode header .toolbar>*:not(#today){display:none}
+
+/* Responsive layout pass: keep controls contained as their available width changes. */
+button{max-width:100%;min-width:0;white-space:normal;overflow-wrap:anywhere;word-break:normal;line-height:1.35;text-align:center}
+.toolbar,.actions,.tabs,.panelhead,.blockhead,.topic-top,.topic-actions,.quickadd,.datebox{min-width:0;max-width:100%}
+.toolbar>*,.actions>*,.tabs>*,.panelhead>*,.blockhead>*,.topic-top>*,.topic-actions>*,.quickadd>*{min-width:0;max-width:100%}
+.panel,.hero,.layout>*{min-width:0}
+.blockname,.tasktitle,.task span,.quickrow span,.topic-card,.eventcard,.notequote{min-width:0;overflow-wrap:anywhere}
+.blockhead{flex-wrap:wrap}
+.blocktools{display:flex;flex-wrap:wrap;justify-content:flex-end;min-width:0;max-width:100%;flex:0 1 auto}
+.blocktools button{height:auto;min-height:29px;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.datebox{flex-wrap:wrap}
+.datebox input{min-width:0;width:min(135px,100%)}
+@media(max-width:1100px){
+ header,main{padding-left:18px;padding-right:18px}
+ .layout{grid-template-columns:minmax(0,1.25fr) minmax(230px,.85fr);gap:11px}
+ .panel{padding:14px}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .panelhead{align-items:flex-start;flex-wrap:wrap}
+ .panelhead>.actions{flex:1 1 100%;justify-content:flex-start}
+ .tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+ .tabs button{width:100%;min-width:0;padding:9px 7px}
+ .blockhead{gap:8px}
+ .blocktools{flex:1 1 100%;justify-content:flex-start}
+}
+@media(max-width:900px){
+ .layout{grid-template-columns:minmax(0,1fr)}
+ .sidepanel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+ .sidepanel>.panel{margin:0}
+ .weekgrid{overflow-x:auto}
+ .weekcol{min-width:105px}
+}
+@media(max-width:620px){
+ header,main{padding:12px}
+ header{align-items:flex-start}
+ .toolbar,.actions{width:100%}
+ .toolbar button,.actions button{flex:1 1 auto}
+ .tabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+ .tabs button{min-width:0;padding:8px 6px;font-size:11px}
+ .sidepanel{grid-template-columns:minmax(0,1fr)}
+ .panel{padding:12px;border-radius:14px}
+ .panelhead{gap:8px}
+ .panelhead>.actions{display:flex;flex-wrap:wrap}
+ .panelhead>.actions button{flex:1 1 110px}
+ .row{grid-template-columns:minmax(0,1fr)}
+ .quickadd{flex-wrap:wrap}
+ .quickadd input{flex:1 1 100%}
+ .quickadd button{flex:1 1 auto}
+ .blocktools{width:100%}
+ .blocktools button{flex:1 1 auto}
+ .grid7{gap:3px}
+ .daycell{min-height:68px;padding:4px}
+ .miniitem{font-size:9px;overflow:hidden;text-overflow:ellipsis}
+ .datebox{width:100%}
+ .datebox input{flex:1 1 110px}
+ .clock{font-size:30px}
+}
+@media(max-width:380px){
+ .stats{gap:6px}
+ .stat{padding:9px}
+ .num{font-size:21px}
+ .tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .panelhead>.actions button{flex-basis:100%}
+ .blocktools button{flex:1 1 calc(50% - 5px)}
+ .daycell{min-height:58px}
+}
+
 </style>
 </head>
 <body>
