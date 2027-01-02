@@ -173,7 +173,7 @@ dialog::backdrop{background:#05070bb8;backdrop-filter:blur(5px)}
 #appSidebar nav button{width:100%;min-width:0;display:flex;align-items:center;gap:11px;text-align:left;padding:10px 12px;border:1px solid transparent;background:transparent;color:var(--muted);border-radius:10px}
 #appSidebar nav button.active{background:var(--accent-deep);border-color:var(--line);color:var(--accent-soft)}
 #appSidebar .sidebar-bottom{margin-top:auto;display:grid;gap:7px}
-#appSidebar .sidebar-bottom button{width:100%;text-align:left}
+#appSidebar .sidebar-bottom button{width:100%;text-align:left}#appSidebar .sidebar-bottom .profile-chip{justify-content:flex-start;border-radius:10px;padding:8px 10px}
 body{padding-left:218px}
 header,main{max-width:1400px;width:100%;margin-left:auto;margin-right:auto}
 header{padding-top:22px}
@@ -464,7 +464,7 @@ function renderAnalytics(){
 }
 document.querySelectorAll('[data-analytics-days]').forEach(b=>b.addEventListener('click',()=>{analyticsDays=Number(b.dataset.analyticsDays)||7;renderAnalytics()}));
 
-const sidebarNav=$('sidebarNav'),sidebarActions=$('sidebarActions'),viewNav=document.querySelector('.tabs');if(viewNav){sidebarNav.append(viewNav);viewNav.style.display='flex'}const settingsButton=$('settingsOpen'),dataButton=$('dataOpen');if(settingsButton)sidebarActions.append(settingsButton);if(dataButton)sidebarActions.append(dataButton);
+const sidebarNav=$('sidebarNav'),sidebarActions=$('sidebarActions'),viewNav=document.querySelector('.tabs');if(viewNav){sidebarNav.append(viewNav);viewNav.style.display='flex'}const settingsButton=$('settingsOpen'),dataButton=$('dataOpen'),accountButton=$('cloudAccount');if(accountButton)sidebarActions.append(accountButton);if(settingsButton)sidebarActions.append(settingsButton);if(dataButton)sidebarActions.append(dataButton);
 $('dataOpen').onclick=()=>$('dataDlg').showModal();
 $('settingsOpen').onclick=openSettings;$('saveSettings').onclick=saveSettings;$('themeSelect').addEventListener('change',()=>{$('clearBackgroundField').classList.toggle('hidden',$('themeSelect').value!=='clear')});
 let lastHabitRenderDate=iso();setInterval(()=>{const nowDate=iso();if(nowDate!==lastHabitRenderDate){lastHabitRenderDate=nowDate;if(view==='growth')renderGrowth()}},30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden&&iso()!==lastHabitRenderDate){lastHabitRenderDate=iso();if(view==='growth')renderGrowth()}});
