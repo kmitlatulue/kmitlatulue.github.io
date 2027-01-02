@@ -314,7 +314,7 @@ html,body{min-height:100%;overflow-x:hidden}
 .daycal-hour span{position:absolute;top:-9px;left:7px;width:40px;padding-right:5px;text-align:right;background:var(--panel2);color:var(--muted);font-size:9px;font-variant-numeric:tabular-nums}
 .daycal-lane{position:absolute;left:53px;right:7px;top:0;bottom:0;border-left:1px solid var(--line)}
 .daycal-item{position:absolute;left:5px;right:3px;min-height:19px;overflow:hidden;padding:4px 6px;border:1px solid color-mix(in srgb,var(--item-color,var(--accent)) 65%,var(--line));border-left:3px solid var(--item-color,var(--accent));border-radius:6px;background:color-mix(in srgb,var(--item-color,var(--accent)) 17%,var(--panel));color:var(--text);text-align:left;font-size:10px;line-height:1.25;z-index:2}
-.daycal-item:hover,.daycal-item:focus-visible{z-index:4;outline:2px solid var(--accent);outline-offset:1px}
+.daycal-item:hover,.daycal-item:focus-visible,.daycal-item.calendar-picked{z-index:4;outline:2px solid var(--accent);outline-offset:1px}
 .daycal-item strong,.daycal-item span{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .daycal-item span{font-size:9px;color:var(--muted)}
 .daycal-item.event{--item-color:var(--amber)}
@@ -532,7 +532,7 @@ function renderDayCalendar(){
   const btn=el('button','daycal-item'+(kind==='event'?' event':''));btn.type='button';btn.style.top=from+'px';btn.style.height=Math.max(22,to-from)+'px';btn.style.setProperty('--item-color',color||'var(--accent)');btn.append(el('strong','',name),el('span','',sub||start));btn.title=name+' · '+(sub||start);btn.onclick=click;lane.append(btn);return true;
  };
  const unscheduled=el('div','daycal-unscheduled'),unscheduledTitle=el('div','daycal-unscheduled-title','Without a start time');unscheduled.append(unscheduledTitle);
- blocks.forEach(b=>{const ok=place(b,b.start,b.end,(b.emoji||'📌')+' '+b.name,(b.start&&b.end?b.start+' – '+b.end:'')+' · '+(b.tag||'Block'),b.color,'block',()=>{selectedBlockId=b.id;workspaceMode='selected';applyWorkspaceMode();host.querySelectorAll('.daycal-item').forEach(x=>x.classList.remove('calendar-picked'));event.currentTarget.classList.add('calendar-picked')});if(!ok){let bt=el('button','',(b.emoji||'📌')+' '+b.name);bt.onclick=()=>{selectedBlockId=b.id;workspaceMode='selected';applyWorkspaceMode()};unscheduled.append(bt)}});
+ blocks.forEach(b=>{const ok=place(b,b.start,b.end,(b.emoji||'📌')+' '+b.name,(b.start&&b.end?b.start+' – '+b.end:'')+' · '+(b.tag||'Block'),b.color,'block',ev=>{selectedBlockId=b.id;workspaceMode='selected';applyWorkspaceMode();host.querySelectorAll('.daycal-item').forEach(x=>x.classList.remove('calendar-picked'));ev.currentTarget.classList.add('calendar-picked')});if(!ok){let bt=el('button','',(b.emoji||'📌')+' '+b.name);bt.onclick=()=>{selectedBlockId=b.id;workspaceMode='selected';applyWorkspaceMode()};unscheduled.append(bt)}});
  events.forEach(e=>{if(e.start)place(e,e.start,e.end,'◆ '+e.name,(e.start&&e.end?e.start+' – '+e.end:'Event')+' · '+(e.subject||e.category||'Event'),'var(--amber)','event',()=>openEvent(e.id))});
  if(unscheduled.children.length>1)host.append(unscheduled);
  host.append(scroll);
